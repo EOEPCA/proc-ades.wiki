@@ -27,41 +27,44 @@ For deploying an application as a processing service on the ADES, you need the f
 - A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
 - A JSON document that will be the payload of the deployment request job specifying as input the OWS Context document.
 
-The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) folder.
+The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) folder with
 
-[deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/deployment.json)
-```json
-{
-    "inputs": [
-        {
-            // Application reference input
-            "id": "applicationPackage",
-            "input": {
-                "format": {
-                    "mimeType": "application/xml"
-                },
-                "value": {
-                    // link to the OWS Context document
-                    "inlineValue": "https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml"
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/workflow.cwl) : CWL file describing the application workflow
+- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml) : OWS Context file wrapping the application
+- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/deployment.json) : data payload for the deployment request :
+  
+    ```json
+    {
+        "inputs": [
+            {
+                // Application reference input
+                "id": "applicationPackage",
+                "input": {
+                    "format": {
+                        "mimeType": "application/xml"
+                    },
+                    "value": {
+                        // link to the OWS Context document
+                        "inlineValue": "https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml"
+                    }
                 }
             }
-        }
-    ],
-    "outputs": [
-        {
-            "format": {
-                "mimeType": "string",
-                "schema": "string",
-                "encoding": "string"
-            },
-            "id": "deployResult",
-            "transmissionMode": "value"
-        }
-    ],
-    "mode": "async",
-    "response": "raw"
-}
-```
+        ],
+        "outputs": [
+            {
+                "format": {
+                    "mimeType": "string",
+                    "schema": "string",
+                    "encoding": "string"
+                },
+                "id": "deployResult",
+                "transmissionMode": "value"
+            }
+        ],
+        "mode": "async",
+        "response": "raw"
+    }
+    ```
 
 Now, we will submit the deployment job as we would do with any other processing services.
 Here is a shell command using curl.
@@ -227,3 +230,6 @@ The web service will return a comprehensive document describing all processing s
 }
 
 ```
+
+Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-processing-job) to the ADES.
+
