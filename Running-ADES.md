@@ -1,6 +1,58 @@
+In this section, we will start the ADES container and check that it is ready to accept requests.
+
+# Configure the ADES
+
+This subsection is optional if you use a local ARGO Kubernetes deployment as described in [this page](ARGO-Kubernetes). The configuration file is already pointing to the local kubernetes proxy.
+
+## Configure Kubernetes endpoints
+
+On the other hand, if you want to connect to a production Kubernetes cluster, you will need to edit the `/opt/t2config/argo.json` configuration file in the `proc-ades` container.
+
+The `argo.json` config file is as following
+
+```json
+{
+	"argopath": "/apis/argoproj.io/v1alpha1",
+	"k8Url": "http://localhost:2746",
+	"argoUrl": "http://localhost:8080",
+	"stage": {
+		"in": {
+			"docker": "eoepca/proc-ades-stagein:latest"
+		},
+		"out": {
+			"docker": "eoepca/proc-ades-stageout:latest",
+			"webdav_endpoint": "https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage"
+		}
+	}
+}
+```
+
+with
+
+- **argopath** defining the url path to the argo workflow api 
+- **k8Url** defining the host of the kubernetes api
+- **argoUrl** defining the host of the  argo workflow api
+
+
+## Configure the stage-in/out application container
+
+In the `argo.json` config file another section `stage` contains
+
+- **stage.in.docker** defining the docker image used for the stage in node
+- **stage.out.docker** defining the docker image used for the stage out node
+- **stage.out.webdav_endpoint** defining the webdav external storage endpoint 
+
+The docker images used for this sample application can be found at the following address:
+- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stagein)
+- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stageout)
+  
+For further information, please find their dockerfiles in [this folder](https://github.com/EOEPCA/proc-ades/tree/master/assets/dockerfiles)
+
+
+
 # Starting ADES container
 
-Let's start running the ADES container. The main web service is running internally on port 7777 and is map to port 80 on the host. This port may be reconfigured if necessary.
+Let's start running the ADES container.
 
 ```sh
 docker run --rm  -d --name zoo --network host proc-ades:1.0
@@ -214,3 +266,5 @@ and the output should be
 ```
 
 If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
+
+> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make ADES persistent)

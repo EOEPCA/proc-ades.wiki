@@ -16,6 +16,11 @@ or
 
 In this guide, we assume using a locally packaged ADES so we will refer to `proc-ades:latest` as the docker image. Please substitute with your image tag.
 
+## ARGO Kubernetes backend
+
+It is necessary to have a Kubernetes cluster with ARGO already configured and running to use properly ADES processing functionnalities.
+More information and a setup guide with [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [ARGO Kubernetes](ARGO-Kubernetes)
+
 ## Run the ADES and start processing !
 
 Go to [Running ADES](Running-ADES) to start with processing services!

@@ -39,8 +39,7 @@ Basically, the last step will pull from the EOEPCA docker hub repository an imag
 At the end, the script shall have created a Docker images:
 
 ```text
-eoepca-ades-core:1.0
-proc-comm-zoo:1.0
+proc-ades:1.0
 ```
 
-the image `eoepca-ades-core:1.0` is the built ADES.
+the image `proc-ades:1.0` is the built ADES.
