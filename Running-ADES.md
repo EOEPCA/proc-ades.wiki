@@ -6,7 +6,7 @@ This subsection is optional if you use a local ARGO Kubernetes deployment as des
 
 ## Configure Kubernetes endpoints
 
-On the other hand, if you want to connect to a production Kubernetes cluster, you will need to edit the `/opt/t2config/argo.json` configuration file in the `proc-ades` container.
+On the other hand, if you want to connect to a production Kubernetes cluster, you will need to edit the `assets/argo.json` configuration file  before building the `proc-ades` container, or after the build by modifying `/opt/t2config/argo.json` configuration file in the running `proc-ades` container.
 
 The `argo.json` config file is as following
 
