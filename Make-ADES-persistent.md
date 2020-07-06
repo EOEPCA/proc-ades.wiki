@@ -7,22 +7,24 @@ The container paths to share are:
 
 1. /zooservices/
 2. /var/www/html/res/
+3. /opt/zooservices_user
 
 ```sh
 cd /tmp/
 
-mkdir zooservices/
+mkdir zooservices/ zooservices_user/
 mkdir -p  res/statusInfos
 
 sudo chown 48:48  zooservices
 sudo chown 48:48  res
 sudo chown 48:48  res/statusInfos
+sudo chown 48:48  zooservices_user
 ```
 
 and run the ADES container this way
 
 ```sh
-sudo docker run --rm  -d --name zoo --network host -v $PWD/zooservices:/zooservices/  -v  $PWD/res:/var/www/html/res proc-ades:1.0
+sudo docker run --rm  -d --name zoo --network host -v $PWD/zooservices_user:/opt/zooservices_user -v $PWD/zooservices:/zooservices/  -v  $PWD/res:/var/www/html/res proc-ades:1.0
 ```
 
 and now install a new service following the example in the section
