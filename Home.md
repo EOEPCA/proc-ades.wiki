@@ -4,9 +4,7 @@ Welcome to the ADES wiki page.
 
 ## ADES Kubernetes Deployment
 
-The ADES is is packaged and delivered as a [Kubernetes POD](https://kubernetes.io/docs/concepts/workloads/pods/).
-
-You can either
+The ADES is is packaged and delivered as a [Kubernetes Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/).
 
 👷‍♀️ [Build and deploy your own Kubernetes pod](Building-ADES-Container)
 
