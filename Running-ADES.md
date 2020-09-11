@@ -1,61 +1,40 @@
-In this section, we will start the ADES container and check that it is ready to accept requests.
+In this section, we will start the ADES configuration and check that it is ready to accept requests.
 
 # Configure the ADES
 
-This subsection is optional if you use a local ARGO Kubernetes deployment as described in [this page](ARGO-Kubernetes). The configuration file is already pointing to the local kubernetes proxy.
+Proc ADES configuration is stored in a Kubernetes configmap. The file to deploy it can be found in `openshift/007-deploy/005-config-ades.yaml` and is as following
 
-## Configure Kubernetes endpoints
+```yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ades-internal-config
+  labels:
+    app: ades-internal
+data:
+  CATALOG_ENDPOINT: xxxxx
+  CATALOG_USERNAME: xxxxxxx
+  CATALOG_APIKEY: xxxxx
+  STORAGE_HOST: xxxxx
+  STORAGE_USERNAME: xxxxx
+  STORAGE_APIKEY: xxxxxxxxxxx
+  STORAGE_CLASS: glusterfs-storage
+  VOLUME_SIZE: 4
 
-On the other hand, if you want to connect to a production Kubernetes cluster, you will need to edit the `assets/argo.json` configuration file  before building the `proc-ades` container, or after the build by modifying `/opt/t2config/argo.json` configuration file in the running `proc-ades` container.
-
-The `argo.json` config file is as following
-
-```json
-{
-	"argopath": "/apis/argoproj.io/v1alpha1",
-	"k8Url": "http://localhost:2746",
-	"argoUrl": "http://localhost:8080",
-	"stage": {
-		"in": {
-			"docker": "eoepca/proc-ades-stagein:latest"
-		},
-		"out": {
-			"docker": "eoepca/proc-ades-stageout:latest",
-			"webdav_endpoint": "https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage"
-		}
-	}
-}
 ```
 
-with
-
-- **argopath** defining the url path to the argo workflow api 
-- **k8Url** defining the host of the kubernetes api
-- **argoUrl** defining the host of the  argo workflow api
-
-
-## Configure the stage-in/out application container
-
-In the `argo.json` config file another section `stage` contains
-
-- **stage.in.docker** defining the docker image used for the stage in node
-- **stage.out.docker** defining the docker image used for the stage out node
-- **stage.out.webdav_endpoint** defining the webdav external storage endpoint 
-
-The docker images used for this sample application can be found at the following address:
-- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stagein)
-- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stageout)
-  
-For further information, please find their dockerfiles in [this folder](https://github.com/EOEPCA/proc-ades/tree/master/assets/dockerfiles)
-
-
-
-# Starting ADES container
-
-Let's start running the ADES container.
+Customize it and deploy using the following command:
 
 ```sh
-docker run --rm  -d --name zoo --network host proc-ades:1.0
+kubectl create --namespace=eoepca -f openshift/007-deploy/005-config-ades.yaml
+```
+
+# Starting ADES POD
+
+Let's start running the ADES POD.
+
+```sh
+kubectl create --namespace=eoepca -f openshift/007-deploy/007-deploy-proc-ades-wps.yaml
 ```
 
 We will now perform a simple OWS WPS GetCapabilities request to check the service is running properly.

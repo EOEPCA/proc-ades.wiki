@@ -35,34 +35,32 @@ The input files used for this guide are present in the [sample application](http
   
     ```json
     {
-        "inputs": [
-            {
-                // Application reference input
-                "id": "applicationPackage",
-                "input": {
-                    "format": {
-                        "mimeType": "application/xml"
-                    },
-                    "value": {
-                        // link to the OWS Context document
-                        "inlineValue": "https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml"
-                    }
-                }
+      "inputs": [
+        {
+          "id": "applicationPackage",
+          "input": {
+            "format": {
+              "mimeType": "application/xml"
+            },
+            "value": {
+              "href": "https://catalog.terradue.com/eoepca-services/search?uid=application_vegetation_index"
             }
-        ],
-        "outputs": [
-            {
-                "format": {
-                    "mimeType": "string",
-                    "schema": "string",
-                    "encoding": "string"
-                },
-                "id": "deployResult",
-                "transmissionMode": "value"
-            }
-        ],
-        "mode": "async",
-        "response": "raw"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "format": {
+            "mimeType": "string",
+            "schema": "string",
+            "encoding": "string"
+          },
+          "id": "deployResult",
+          "transmissionMode": "value"
+        }
+      ],
+      "mode": "async",
+      "response": "raw"
     }
     ```
 
@@ -70,8 +68,11 @@ Now, we will submit the deployment job as we would do with any other processing 
 Here is a shell command using curl.
 
 ```shell script
-curl -v -L -X POST "http://localhost/wps3/processes/eoepcaadesdeployprocess/jobs" -H  \
-  "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@deployment.json
+curl -v -L --request POST 'https://wps-eoepca-dev.terradue.com/wps3/processes' \
+--header 'Accept: application/json' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer <apikey>' \
+-d@deployment.json
 ```
 
 Curl command should proceed this way
@@ -109,7 +110,7 @@ After few seconds, the new processing service will appear in the list of availab
 Let's do the the OGC API - Processes listing REST query
 
 ```shell script
-curl -s -L "http://localhost/wps3/processes" -H "accept: application/json"
+curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should include
@@ -117,116 +118,193 @@ and the output should include
 ```json
 ...
 {
-      "id": "eo_metadata_generation_1_0",
-      "title": "Earth Observation Metadata Generation",
-      "abstract": "Earth Observation Metadata Generation",
-      "version": "1.0.0.0",
-      "jobControlOptions": [
-        "sync-execute",
-        "async-execute",
-        "dismiss"
-      ],
-      "outputTransmission": [
-        "value",
-        "reference"
-      ],
-      "links": [
+    "processes": [
         {
-          "rel": "canonical",
-          "type": "application/json",
-          "title": "Process Description",
-          "href": "/watchjob/processes/eo_metadata_generation_1_0/"
+            "id": "eoepcaadesundeployprocess",
+            "title": "Eoepca Deploy Process",
+            "abstract": "This method will undeploy an application encapsulated within a Docker container as a process accessible through the WPS interface.",
+            "version": "1.0.0",
+            "jobControlOptions": [
+                "sync-execute",
+                "async-execute",
+                "dismiss"
+            ],
+            "outputTransmission": [
+                "value",
+                "reference"
+            ],
+            "links": [
+                {
+                    "rel": "canonical",
+                    "type": "application/json",
+                    "title": "Process Description",
+                    "href": "/watchjob/processes/eoepcaadesundeployprocess/"
+                }
+            ]
+        },
+        {
+            "id": "eoepcaadesdeployprocess",
+            "title": "Eoepca Deploy Process",
+            "abstract": "This method will deploy an application encapsulated within a Docker container as a process accessible through the WPS interface.",
+            "version": "1.0.0",
+            "jobControlOptions": [
+                "sync-execute",
+                "async-execute",
+                "dismiss"
+            ],
+            "outputTransmission": [
+                "value",
+                "reference"
+            ],
+            "links": [
+                {
+                    "rel": "canonical",
+                    "type": "application/json",
+                    "title": "Process Description",
+                    "href": "/watchjob/processes/eoepcaadesdeployprocess/"
+                }
+            ]
+        },
+        {
+            "id": "GetStatus",
+            "title": "Produce an updated ExecuteResponse document. ",
+            "abstract": "Create an ExecuteResponse document from a sid (Service ID), it will use the niternal ZOO Kernel mechanisms to access the current status from a running Service and update the percentCompleted from the original backup file used by the ZOO Kernel when running a Service in background. ",
+            "version": "1.0.0",
+            "jobControlOptions": [
+                "sync-execute",
+                "async-execute",
+                "dismiss"
+            ],
+            "outputTransmission": [
+                "value",
+                "reference"
+            ],
+            "links": [
+                {
+                    "rel": "canonical",
+                    "type": "application/json",
+                    "title": "Process Description",
+                    "href": "/watchjob/processes/GetStatus/"
+                }
+            ]
+        },
+        {
+            "id": "vegetation_index_",
+            "title": "Vegetation index",
+            "abstract": "Vegetation index processor",
+            "jobControlOptions": [
+                "sync-execute",
+                "async-execute",
+                "dismiss"
+            ],
+            "outputTransmission": [
+                "value",
+                "reference"
+            ],
+            "links": [
+                {
+                    "rel": "canonical",
+                    "type": "application/json",
+                    "title": "Process Description",
+                    "href": "/watchjob/processes/vegetation_index_/"
+                }
+            ]
         }
-      ]
-    }
+    ]
+}
 ...
 ```
 
 Now, let's ask for a more detailed description of the newly deployed processing service
 
 ```shell script
-curl -s -L "http://localhost/wps3/processes/eo_metadata_generation_1_0" -H "accept: application/json"
+curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_" -H "accept: application/json"
 ```
 
 The web service will return a comprehensive document describing all processing service inputs and outputs as defined by our application.
 
 ```json
 {
-  "process": {
-    "id": "eo_metadata_generation_1_0",
-    "title": "Earth Observation Metadata Generation",
-    "abstract": "Earth Observation Metadata Generation",
-    "version": "1.0.0.0",
-    "jobControlOptions": [
-      "sync-execute",
-      "async-execute",
-      "dismiss"
-    ],
-    "outputTransmission": [
-      "value",
-      "reference"
-    ],
-    "links": [
-      {
-        "rel": "canonical",
-        "type": "application/json",
-        "title": "Execute End Point",
-        "href": "/watchjob/processes/eo_metadata_generation_1_0/jobs/"
-      }
-    ],
-    "inputs": [
-      {
-        "id": "input_file",
-        "title": "EO input file",
-        "abstract": "Mandatory input file to generate metadata for",
-        "minOccurs": "1",
-        "maxOccurs": "0",
-        "input": {
-          "formats": [
+    "process": {
+        "id": "vegetation_index_",
+        "title": "Vegetation index",
+        "abstract": "Vegetation index processor",
+        "jobControlOptions": [
+            "sync-execute",
+            "async-execute",
+            "dismiss"
+        ],
+        "outputTransmission": [
+            "value",
+            "reference"
+        ],
+        "links": [
             {
-              "default": true,
-              "mimeType": "application/json"
-            },
-            {
-              "default": false,
-              "mimeType": "application/json"
-            },
-            {
-              "default": false,
-              "mimeType": "application/yaml"
-            },
-            {
-              "default": false,
-              "mimeType": "application/atom+xml"
-            },
-            {
-              "default": false,
-              "mimeType": "application/opensearchdescription+xml"
+                "rel": "canonical",
+                "type": "application/json",
+                "title": "Execute End Point",
+                "href": "/watchjob/processes/vegetation_index_/jobs/"
             }
-          ]
-        }
-      }
-    ],
-    "outputs": [
-      {
-        "id": "results",
-        "title": "Outputs blah blah",
-        "abstract": "results",
-        "output": {
-          "literalDataDomains": [
+        ],
+        "inputs": [
             {
-              "dataType": {
-                "name": "string"
-              },
-              "valueDefinition": {
-                "anyValue": true
-              }
+                "id": "aoi",
+                "title": "Area of interest",
+                "abstract": "Area of interest in WKT",
+                "minOccurs": "1",
+                "maxOccurs": "1",
+                "input": {
+                    "literalDataDomains": [
+                        {
+                            "dataType": {
+                                "name": "string"
+                            },
+                            "valueDefinition": {
+                                "anyValue": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "input_reference",
+                "title": "EO product for vegetation index",
+                "abstract": "EO product for vegetation index",
+                "minOccurs": "1",
+                "maxOccurs": "999",
+                "input": {
+                    "formats": [
+                        {
+                            "default": true,
+                            "mimeType": "application/opensearchdescription+xml"
+                        },
+                        {
+                            "default": false,
+                            "mimeType": "application/atom+xml"
+                        },
+                        {
+                            "default": false,
+                            "mimeType": "application/geo+json; profile=stac"
+                        }
+                    ]
+                }
             }
-          ]
-        }
-      }
-    ]
-  }
+        ],
+        "outputs": [
+            {
+                "id": "wf_outputs",
+                "title": "wf_outputs",
+                "output": {
+                    "formats": [
+                        {
+                            "default": true,
+                            "mimeType": "application/json"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
 }
 
 ```

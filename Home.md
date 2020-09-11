@@ -2,24 +2,19 @@ Welcome to the ADES wiki page.
 
 # Getting started ⚡️
 
-## ADES docker image
+## ADES Kubernetes Deployment
 
-The ADES is is packaged and delivered as a [Docker](https://docker.com) container.
+The ADES is is packaged and delivered as a [Kubernetes POD](https://kubernetes.io/docs/concepts/workloads/pods/).
 
 You can either
 
-👷‍♀️ [Build your own docker image from source code](Building-ADES-Container)
+👷‍♀️ [Build and deploy your own Kubernetes pod](Building-ADES-Container)
 
-or
 
-🚢 Use the [latest release version](https://github.com/EOEPCA/proc-ades/releases) available on Docker Hub as [eoepca/proc-ades:latest](https://hub.docker.com/r/eoepca/proc-ades)
+## Setup
 
-In this guide, we assume using a locally packaged ADES so we will refer to `proc-ades:latest` as the docker image. Please substitute with your image tag.
-
-## ARGO Kubernetes backend
-
-It is necessary to have a Kubernetes cluster with ARGO already configured and running to use properly ADES processing functionnalities.
-More information and a setup guide with [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [ARGO Kubernetes](ARGO-Kubernetes)
+It is necessary to have a Kubernetes cluster configured and running to use properly ADES processing functionnalities.
+More information of the configuration and a setup guide of [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [setup and configuration](Setup-and-configuration)
 
 ## Run the ADES and start processing !
 

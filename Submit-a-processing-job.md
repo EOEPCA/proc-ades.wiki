@@ -6,39 +6,46 @@ We first create the job order JSON file `job_order.json` describing our input pa
 
 ```json
 {
-  "inputs": [
-    {
-      "id": "input_file",
-      "input": {
-        "format": {
-          "mimeType": "application/atom+xml"
+    "inputs": [
+        {
+            "id": "input_reference",
+            "input": {
+                "dataType": {
+                    "name": "string"
+                },
+                "value": "https://catalog.terradue.com/sentinel2/search?uid=S2A_MSIL2A_20191216T004701_N0213_R102_T53HPA_20191216T024808"
+            }
         },
-        "value": {
-          "inlineValue": "https://catalog.terradue.com/sentinel3/search?uid=S3B_SL_1_RBT____20200520T050759_20200520T051059_20200520T060015_0179_039_105_0360_LN2_O_NR_004"
+        {
+            "id": "aoi",
+            "input": {
+                "dataType": {
+                    "name": "string"
+                },
+                "value": "POLYGON((136.112726861895 -36.227897298303,137.333826362695 -36.2103069464338,137.305145407058 -35.2211228310596,136.099040812374 -35.2380875358202,136.112726861895 -36.227897298303))"
+            }
         }
-      }
-    }
-  ],
-  "outputs": [
-    {
-      "format": {
-        "mimeType": "string",
-        "schema": "string",
-        "encoding": "string"
-      },
-      "id": "results",
-      "transmissionMode": "value"
-    }
-  ],
-  "mode": "async",
-  "response": "raw"
-} 
+    ],
+    "outputs": [
+        {
+            "format": {
+                "mimeType": "string",
+                "schema": "string",
+                "encoding": "string"
+            },
+            "id": "wf_output",
+            "transmissionMode": "value"
+        }
+    ],
+    "mode": "async",
+    "response": "raw"
+}
 ```
 
 Let's submit the job order with a curl command line using the OGC API interface
 
 ```shell script
-curl -v -L -X POST "http://localhost/wps3/processes/eo_metadata_generation_1_0/jobs" \
+curl -v -L -X POST "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_/jobs" \
     -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@app_params.json
 ```
 
@@ -52,7 +59,7 @@ The server replied with a `HTTP 201 created` acknowledging the job sucessfully c
 We also can see the newly created job by querying the current job list.
 
 ```shell script
-curl -s -L "http://localhost/wps3/processes/eo_metadata_generation_1_0/jobs" -H "accept: application/json"
+curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_/jobs" -H "accept: application/json"
 ```
 
 And the result should include a new job with the same identifier returned by the job submission query
@@ -68,11 +75,11 @@ And the result should include a new job with the same identifier returned by the
       "links": [
         {
           "Title": "Status location",
-          "href": "/watchjob/processes/eo_metadata_generation_1_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe"
+          "href": "/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe"
         },
         {
           "Title": "Result location",
-          "href": "/watchjob/processes/eo_metadata_generation_1_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result"
+          "href": "/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result"
         }
       ]
     }
@@ -87,31 +94,20 @@ We can see 2 links in the response:
 1. A status location where we can poll regurarly the status of this job
  
     ```shell script
-    curl -s -L "http://localhost/watchjob/processes/eo_metadata_generation_1_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe" -H "accept: application/json"
+    curl -s -L "https://wps-eoepca-dev.terradue.com/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe" -H "accept: application/json"
     ```
 2. A result location available when the job is complete
 
     ```shell script
-    curl -s -L "http://localhost/watchjob/processes/eo_metadata_generation_1_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result" -H "accept: application/json"
+    curl -s -L "https://wps-eoepca-dev.terradue.com/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result" -H "accept: application/json"
     ```
 
 This last link will return the following response when the job is complete
 
 ```json
-{
-  "outputs": [
-    {
-      "id": "results",
-      "value": {
-        "results": "https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage/fad0bd5c-a95c-11ea-9a94-08002798a283eo-metadata-generation-1-0/S3B_SL_1_RBT____20200520T050759_20200520T051059_20200520T060015_0179_039_105_0360_LN2_O_NR_004.atom"
-      }
-    }
-  ]
-}
+{'stac:catalog': {'href': 'https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage/wf-056b6f50-f33b-11ea-a022-0a580a8303a3/stac-results/catalog.json'}, 'opensearch': {'href': 'https://catalog.terradue.com/eoepca', 'query': [{'{geo:uid}': '3298862ffa9a4066e2eb5cd8f1c5dd20'}, {'{geo:uid}': 'ba28949a71bbcd0352aa56090eb16ee7'}, {'{geo:uid}': '02e80a9c0b84e97f4b83534887bd705f'}]}}
 ```
 
-It includes a link to the resource manager hosting the processing results. In the current ADES version, the result is uploaded to a Nextcloud file server where the results files can be simply downloaded
+It includes a link to the catalog entry of the result and a link to the resource manager hosting the processing results. In the current ADES version, the result is uploaded to a Nextcloud file server where the results files can be simply downloaded
 
-```shell script
-curl -u eoepca-demo-storage:somepassword123 https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage/fad0bd5c-a95c-11ea-9a94-08002798a283eo-metadata-generation-1-0/S3B_SL_1_RBT____20200520T050759_20200520T051059_20200520T060015_0179_039_105_0360_LN2_O_NR_004.atom -o /tmp/metadata.atom
-```
+
