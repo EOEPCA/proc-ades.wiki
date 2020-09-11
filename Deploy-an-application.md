@@ -9,7 +9,7 @@ We assume you have a Integrated Applicattion to be deployed. Otherwise there is 
 
 ## Locating Deploy/Undeploy services
 
-When you had the [ADES running](Running-ADES.md), it already exposes bootstrap services:
+When you had the [ADES running](Running-ADES), it already exposes bootstrap services:
 
 | Service Identifier        | Description                                                                                                                    |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |

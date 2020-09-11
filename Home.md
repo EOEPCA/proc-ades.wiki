@@ -12,7 +12,7 @@ The ADES is is packaged and delivered as a [Kubernetes Deployment](https://kuber
 ## Setup
 
 It is necessary to have a Kubernetes cluster configured and running to use properly ADES processing functionnalities.
-More information of the configuration and a setup guide of [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [Prerequisites](Prerequisites.md)
+More information of the configuration and a setup guide of [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [Prerequisites](Prerequisites)
 
 ## Run the ADES and start processing !
 

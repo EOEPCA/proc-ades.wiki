@@ -1,6 +1,6 @@
 The ADES software source present in this repository is built using docker images to complete properly the integration of the different software components.
 
-This guide will guide you through a step by step procedure to build a local image of the ADES to start it up and having it running locally on Kubernetes. Before setting up a proc ades pod instance, please refer to the [Prerequisites]([Prerequisites.md) subsection to check if you have all the needed prerequisites.
+This guide will guide you through a step by step procedure to build a local image of the ADES to start it up and having it running locally on Kubernetes. Before setting up a proc ades pod instance, please refer to the [Prerequisites]([Prerequisites) subsection to check if you have all the needed prerequisites.
 
 # Building the docker image using Travis CI
 
