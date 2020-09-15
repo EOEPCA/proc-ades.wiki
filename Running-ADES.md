@@ -27,7 +27,7 @@ data:
 * **STORAGE_HOST** is the storage manager endpoint. This value must be encoded using base64
 * **STORAGE_USERNAME** and STORAGE_APIKEY are the storage manager credentials. These value must be encoded using base64
 * **STORAGE_CLASS** is the type of filesystem used to mount the Kubernetes Volumes
-* **VOLUME_SIZE** is the size of the Kubernetes Volumes
+* **VOLUME_SIZE** is the size of the Kubernetes Volumes in gigabytes
 
 Use a base64 encoding tool to convert to a base64 representation. For example:
 ```sh
