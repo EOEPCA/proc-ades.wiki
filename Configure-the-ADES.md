@@ -1,4 +1,3 @@
-# Configure the ADES
 In this section, we will start the ADES configuration and check that it is ready to accept requests.
 Proc ADES configuration is stored in a Kubernetes configmap. The file to deploy it can be found in `openshift/007-deploy/005-config-ades.yaml` and is as following
 
