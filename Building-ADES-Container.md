@@ -33,3 +33,5 @@ Once you have added the project to Travis Continuous Integration platform, execu
     ```
 
 This last step will deploy a proc-ades pod that will expose a WPS interface for deploying wps services and executing job.
+
+To configure the Proc-ADES please refer to the [Configure the ADES section](Configure-the-ADES).
