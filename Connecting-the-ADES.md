@@ -1,10 +1,10 @@
 # Connecting the ADES
 
 * ⏬ [ADES Preparation (this page)](#ades-preparation)
-* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES.md)
-* ▶️ [Connecting the ADES](Connecting-the-ADES.md)
-* ⏬ [Deploy an Application](Deploy-an-application.md)
-* ⏬ [Submit a Processing Job](Submit-a-Processing-Job.md)
+* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
+* ▶️ [Connecting the ADES](Connecting-the-ADES)
+* ⏬ [Deploy an Application](Deploy-an-application)
+* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
 
 If all previous steps were performed successfully, the ADES should be ready to answer our request
 
@@ -219,4 +219,4 @@ and the output should be
 
 If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
 
-> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make-ADES-persistent.md)
+> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make-ADES-persistent)

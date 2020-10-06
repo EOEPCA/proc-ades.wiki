@@ -1,17 +1,18 @@
 # Getting started ⚡️
 
 * ▶️ [ADES Preparation (this page)](#ades-preparation)
-* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES.md)
-* ⏬ [Connecting the ADES](Connecting-the-ADES.md)
-* ⏬ [Deploy an Application](Deploy-an-application.md)
-* ⏬ [Submit a Processing Job](Submit-a-Processing-Job.md)
+* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
+* ⏬ [Connecting the ADES](Connecting-the-ADES)
+* ⏬ [Deploy an Application](Deploy-an-application)
+* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
 
 # ADES Preparation
 
 ### Container
 
-The ADES is the main compoenent to deploy.
-The ADES is is packaged and delivered as a [Docker](https://docker.com) container.
+The ADES is the main component to deploy.
+
+The ADES is packaged and delivered as a [Docker](https://docker.com) container.
 
 You can either
 
@@ -33,4 +34,4 @@ If you already have a Kubernetes cluster ready, go directly to the next section 
 
 If you do not have a kubernetes cluster, please follow the [Minikube Setup Guide](Minikube-Setup-Guide) for installing and configuring a [Minikube](https://github.com/kubernetes/minikube) cluster locally.
 
-> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES.md)
+> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)

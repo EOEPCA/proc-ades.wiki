@@ -129,4 +129,4 @@ kubectl config --kubeconfig=config/kubeconfig set-credentials ades
 
 That's it, our minikube cluster is now ready for accepting ADES processing jobs.
 
-> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES.md)
+> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)

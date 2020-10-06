@@ -1,4 +1,4 @@
-In this section, we will create a processing job a from the previously [deployed application](Deploy-an-application.md).
+In this section, we will create a processing job a from the previously [deployed application](Deploy-an-application).
 
 ## Prepare the job order payload
 
