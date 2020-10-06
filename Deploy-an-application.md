@@ -1,11 +1,12 @@
+# Deploy an application
 
 This section guides you through the deployment of an integrated application in the ADES.
 Specific pages of this guide describes the integrated application
 
 - What is an [Integrated Application](Integrated-Application) 📦
-- How to [Integrate an Application]() 🛠️
+- Simple tutorial to [Integrate an Application](Tutorial-Application) 🛠️
 
-We assume you have a Integrated Applicattion to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) we will use in this example.
+We assume you have a Integrated Application to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) we will use in this example.
 
 ## Locating Deploy/Undeploy services
 

@@ -1,16 +1,20 @@
-# Starting ADES POD
+# Connecting the ADES
 
-Let's start running the ADES POD.
+* ⏬ [ADES Preparation (this page)](#ades-preparation)
+* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES.md)
+* ▶️ [Connecting the ADES](Connecting-the-ADES.md)
+* ⏬ [Deploy an Application](Deploy-an-application.md)
+* ⏬ [Submit a Processing Job](Submit-a-Processing-Job.md)
 
-```sh
-kubectl create --namespace=eoepca -f openshift/007-deploy/007-deploy-proc-ades-wps.yaml
-```
+If all previous steps were performed successfully, the ADES should be ready to answer our request
 
-We will now perform a simple OWS WPS GetCapabilities request to check the service is running properly.
+Let's start with a simple OWS WPS GetCapabilities request to check the service is running properly.
 
 ```ssh
-curl -L  "http://localhost/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
+curl -L "http://HOSTNAME:PORT/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
 ```
+
+> ⚠️ HOSTNAME:PORT must be set to your deployment hostname and port
 
 The returned reply should be similar to the following
 
@@ -109,7 +113,7 @@ The returned reply should be similar to the following
 Let's do the same using the OGC API - Processes with a REST query
 
 ```ssh
-curl -s -L "http://localhost/wps3/processes" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should be
@@ -215,4 +219,4 @@ and the output should be
 
 If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
 
-> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make ADES persistent)
+> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make-ADES-persistent.md)
