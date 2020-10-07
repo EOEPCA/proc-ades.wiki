@@ -42,11 +42,14 @@ Here is a shell command using curl.
 curl -v -L --request POST 'http://HOSTNAME:PORT/wps3/processes' \
 --header 'Accept: application/json' \
 --header 'Content-Type: application/json' \
---header 'Authorization: Bearer <apikey>' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6IlJTQTEifQ.eyJhY3RpdmUiOnRydWUsImV4cCI6MTU5MzUxNTU2NSwiaWF0IjoxNTkzNTExOTY1LCJuYmYiOm51bGwsInBlcm1pc3Npb25zIjpbeyJyZXNvdXJjZV9pZCI6ImI3Y2FkZTVjLTM3MmYtNGM4Ny1iZTgyLWE3OTU2NDk4ZTcyOSIsInJlc291cmNlX3Njb3BlcyI6WyJBdXRoZW50aWNhdGVkIiwib3BlbmlkIl0sImV4cCI6MTU5MzUxNTU2NCwicGFyYW1zIjpudWxsfV0sImNsaWVudF9pZCI6IjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSIsInN1YiI6bnVsbCwiYXVkIjoiNjFjZTI4ZDUtYWExNi00ZGRjLTg0MmYtZmNjMTU4ZDMxNWZhIiwiaXNzIjpudWxsLCJqdGkiOm51bGwsInBjdF9jbGFpbXMiOnsiYXVkIjpbIjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSJdLCJzdWIiOlsiZWIzMTQyMWUtMGEyZS00OTBmLWJiYWYtMDk3MWE0ZTliNzhhIl0sInVzZXJfbmFtZSI6WyJyZGlyaWVuem8iXSwiaXNzIjpbImh0dHBzOi8vZW9lcGNhLWRldi5kZWltb3Mtc3BhY2UuY29tIl0sImV4cCI6WyIxNTkzNTE1NTY0Il0sImlhdCI6WyIxNTkzNTExOTY0Il0sIm94T3BlbklEQ29ubmVjdFZlcnNpb24iOlsib3BlbmlkY29ubmVjdC0xLjAiXX19.A8a-SL0mqmQ-tP0lGQN6QIKAcT4l2LcHoIF5avaD4Yk' \
 -T test/sample_apps/vegetation-index/deployment-job.json
 ```
 
-Curl command should proceed this way
+> ⚠️ The `Authorization: Bearer` header value is made up for this guide. This is a `JWT` token containing the identity of the user deploying the application.
+> Once integrated with the user management, the ADES deploys the applications according to the user identified
+
+command output should be similar to
 
 ```text
 >   "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@deploy.json
@@ -73,92 +76,24 @@ Curl command should proceed this way
 * Connection #0 to host localhost left intact
 ```
 
-So we can see a `HTTP 201 Created` response that acknowledge the creation of the  deployment job of our application
+We can see a `HTTP 201 Created` response that acknowledge the creation of the  deployment job of our application
 
-> 💡 Beware that at this level the application is not yet a processing services. The `HTTP 201 created` refers to the job that is in charge of deploying you application as a service in the ADES. If you want more information about this deployment process and the underlying operations, please refer to the ADES design document, section [Services](https://eoepca.github.io/proc-ades/current/#_ades_core_engine)
+> 💡 Beware that at this level the application is not yet a processing services. The `HTTP 201 created` refers to the job that is in charge of deploying you application as a service in the ADES. If you want more information about this deployment process and the underlying operations, please refer to the ADES design document, section [Services](https://eoepca.github.io/proc-ades/master/#_ades_core_engine)
 
 After few seconds, the new processing service will appear in the list of available services.
 Let's do the the OGC API - Processes listing REST query
 
 ```shell script
-curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should include
 
 ```json
-...
+[...]
 {
     "processes": [
-        {
-            "id": "eoepcaadesundeployprocess",
-            "title": "Eoepca Deploy Process",
-            "abstract": "This method will undeploy an application encapsulated within a Docker container as a process accessible through the WPS interface.",
-            "version": "1.0.0",
-            "jobControlOptions": [
-                "sync-execute",
-                "async-execute",
-                "dismiss"
-            ],
-            "outputTransmission": [
-                "value",
-                "reference"
-            ],
-            "links": [
-                {
-                    "rel": "canonical",
-                    "type": "application/json",
-                    "title": "Process Description",
-                    "href": "/watchjob/processes/eoepcaadesundeployprocess/"
-                }
-            ]
-        },
-        {
-            "id": "eoepcaadesdeployprocess",
-            "title": "Eoepca Deploy Process",
-            "abstract": "This method will deploy an application encapsulated within a Docker container as a process accessible through the WPS interface.",
-            "version": "1.0.0",
-            "jobControlOptions": [
-                "sync-execute",
-                "async-execute",
-                "dismiss"
-            ],
-            "outputTransmission": [
-                "value",
-                "reference"
-            ],
-            "links": [
-                {
-                    "rel": "canonical",
-                    "type": "application/json",
-                    "title": "Process Description",
-                    "href": "/watchjob/processes/eoepcaadesdeployprocess/"
-                }
-            ]
-        },
-        {
-            "id": "GetStatus",
-            "title": "Produce an updated ExecuteResponse document. ",
-            "abstract": "Create an ExecuteResponse document from a sid (Service ID), it will use the niternal ZOO Kernel mechanisms to access the current status from a running Service and update the percentCompleted from the original backup file used by the ZOO Kernel when running a Service in background. ",
-            "version": "1.0.0",
-            "jobControlOptions": [
-                "sync-execute",
-                "async-execute",
-                "dismiss"
-            ],
-            "outputTransmission": [
-                "value",
-                "reference"
-            ],
-            "links": [
-                {
-                    "rel": "canonical",
-                    "type": "application/json",
-                    "title": "Process Description",
-                    "href": "/watchjob/processes/GetStatus/"
-                }
-            ]
-        },
+        [...]
         {
             "id": "vegetation_index_",
             "title": "Vegetation index",
@@ -181,9 +116,10 @@ and the output should include
                 }
             ]
         }
+        [...]
     ]
 }
-...
+[...]
 ```
 
 Now, let's ask for a more detailed description of the newly deployed processing service
@@ -280,5 +216,4 @@ The web service will return a comprehensive document describing all processing s
 
 ```
 
-Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-processing-job) to the ADES.
-
+Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-Processing-Job) to the ADES.

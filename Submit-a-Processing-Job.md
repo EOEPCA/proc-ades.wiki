@@ -45,8 +45,8 @@ We first create the job order JSON file `job_order.json` describing our input pa
 Let's submit the job order with a curl command line using the OGC API interface
 
 ```shell script
-curl -v -L -X POST "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_/jobs" \
-    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@app_params.json
+curl -v -L -X POST "http://HOSTNAME:PORT/wps3/processes/vegetation_index_/jobs" \
+    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -T test/sample_apps/vegetation-index/job_order.json
 ```
 
 The command line's result should be similar to
