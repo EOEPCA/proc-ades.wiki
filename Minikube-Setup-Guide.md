@@ -123,8 +123,8 @@ kubectl config --kubeconfig=config/kubeconfig set-cluster minikube --server=http
 let's now add the user and creds
 
 ```console
-kubectl config --kubeconfig=config/kubeconfig set-context ades-context --cluster=minikube
 kubectl config --kubeconfig=config/kubeconfig set-credentials ades
+kubectl config --kubeconfig=config/kubeconfig set-context ades-context --cluster=minikube --namespace eoepca --user ades
 ```
 
 That's it, our minikube cluster is now ready for accepting ADES processing jobs.

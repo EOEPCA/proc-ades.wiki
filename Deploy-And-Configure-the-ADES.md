@@ -91,6 +91,13 @@ Let's create it from the `ades-config.env`
 kubectl create configmap ades-config --namespace=eoepca --from-env-file=config/ades-config.env
 ```
 
+### Create volume for config
+
+```console
+kubectl apply -f kubernetes/ades-config-pv.yaml --namespace=eoepca
+kubectl apply -f kubernetes/ades-config-pv-claim.yaml --namespace=eoepca
+```
+
 ### Create an ADES Deployment and Service
 
 A deployment is ready for the ADES in the `kubernetes/` folder
@@ -162,6 +169,22 @@ Events:
   Normal  Created    6s    kubelet, minikube  Created container ades
   Normal  Started    6s    kubelet, minikube  Started container ades
   ```
+
+Now we have to copy the kubeconfig file to the pod running the ADES
+
+```console
+$ kubectl get pod
+NAME                               READY   STATUS    RESTARTS   AGE
+ades-deployment-675fcd798f-7v8zq   1/1     Running   0          50s
+```
+
+Using the pod name listed, copy the kubeconfig file
+
+```console
+kubectl cp ./config/kubeconfig ades-deployment-675fcd798f-7v8zq:/var/etc/ades/
+```
+
+Now the volume contains the config necessary for the ADES to contact kubernetes
 
 A service is ready for the ADES in the `kubernetes/` folder
 

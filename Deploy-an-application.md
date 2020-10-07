@@ -6,7 +6,7 @@ Specific pages of this guide describes the integrated application
 - What is an [Integrated Application](Integrated-Application) 📦
 - Simple tutorial to [Integrate an Application](Tutorial-Application) 🛠️
 
-We assume you have a Integrated Application to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) we will use in this example.
+We assume you have a Integrated Application to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/vegetation-index) we will use in this example.
 
 ## Locating Deploy/Undeploy services
 
@@ -28,52 +28,22 @@ For deploying an application as a processing service on the ADES, you need the f
 - A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
 - A JSON document that will be the payload of the deployment request job specifying as input the OWS Context document.
 
-The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) folder with
+The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/vegetation-index) folder with
 
-- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/workflow.cwl) : CWL file describing the application workflow
-- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml) : OWS Context file wrapping the application
-- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/deployment.json) : data payload for the deployment request :
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/workflow.cwl) : CWL file describing the application workflow
+- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/ows.xml) : OWS Context file wrapping the application
+- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/deployment-json.json) : data payload for the deployment request
   
-    ```json
-    {
-      "inputs": [
-        {
-          "id": "applicationPackage",
-          "input": {
-            "format": {
-              "mimeType": "application/xml"
-            },
-            "value": {
-              "href": "https://catalog.terradue.com/eoepca-services/search?uid=application_vegetation_index"
-            }
-          }
-        }
-      ],
-      "outputs": [
-        {
-          "format": {
-            "mimeType": "string",
-            "schema": "string",
-            "encoding": "string"
-          },
-          "id": "deployResult",
-          "transmissionMode": "value"
-        }
-      ],
-      "mode": "async",
-      "response": "raw"
-    }
-    ```
 
 Now, we will submit the deployment job as we would do with any other processing services.
 Here is a shell command using curl.
 
 ```shell script
-curl -v -L --request POST 'https://wps-eoepca-dev.terradue.com/wps3/processes' \
+curl -v -L --request POST 'http://HOSTNAME:PORT/wps3/processes' \
 --header 'Accept: application/json' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer <apikey>' \
--d@deployment.json
+-T test/sample_apps/vegetation-index/deployment-job.json
 ```
 
 Curl command should proceed this way
