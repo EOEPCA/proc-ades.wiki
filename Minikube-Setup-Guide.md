@@ -1,5 +1,3 @@
-# Minikube Setup Guide
-
 This section describes setp by setp how to install and configure a local [Kubernetes](https://kubernetes.io) cluster using [Minikube](https://github.com/kubernetes/minikube).
 
 This kind of deployment is intented for local development and testing purposes.

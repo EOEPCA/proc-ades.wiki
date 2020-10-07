@@ -219,3 +219,4 @@ Your service is available at port 32100 of the node
 > 🎉  Opening service eoepca/ades in default browser...
 > ```
 
+> ⏭️ Next step: [Deploy an Application](Deploy-an-application)

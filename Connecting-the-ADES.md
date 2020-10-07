@@ -1,5 +1,3 @@
-# Connecting the ADES
-
 * ⏬ [ADES Preparation (this page)](#ades-preparation)
 * ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
 * ▶️ [Connecting the ADES](Connecting-the-ADES)
