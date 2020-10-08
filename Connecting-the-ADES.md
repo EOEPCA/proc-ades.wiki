@@ -216,5 +216,3 @@ and the output should be
 ```
 
 If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
-
-> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make-ADES-persistent)

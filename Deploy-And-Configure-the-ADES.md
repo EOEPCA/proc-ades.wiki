@@ -98,6 +98,17 @@ kubectl apply -f kubernetes/ades-config-pv.yaml --namespace=eoepca
 kubectl apply -f kubernetes/ades-config-pv-claim.yaml --namespace=eoepca
 ```
 
+### Create volume for persistent data
+
+Those volumes will keep the user data of the WPS Service and the processing services deployed persistent over ADES deployments
+
+```console
+kubectl apply -f kubernetes/ades-user-data-pv.yaml --namespace=eoepca
+kubectl apply -f kubernetes/ades-user-data-pv-claim.yaml --namespace=eoepca
+kubectl apply -f kubernetes/ades-processing-services-pv.yaml --namespace=eoepca
+kubectl apply -f kubernetes/ades-processing-services-pv-claim.yaml --namespace=eoepca
+```
+
 ### Create an ADES Deployment and Service
 
 A deployment is ready for the ADES in the `kubernetes/` folder
