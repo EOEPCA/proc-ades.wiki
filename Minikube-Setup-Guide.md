@@ -62,18 +62,24 @@ chmod +x ./kubectl
 sudo mv ./kubectl /usr/local/bin/kubectl
 ```
 
-## 3. Create an user for the ADES in Kubernetes
+## 3. Create a user for the ADES in Kubernetes
 
-Now we have a kubernetes instance running properly, we will create a user and a role dedicated for the ADES.
+Now we have a kubernetes instance running properly, we will create a user and a role dedicated for the ADES in the cluster.
 
-> ⚠️ We assume we are in a development environement and we create a user `ades` **without credentials** on Minikube with all the authorization needed. In production, consider setting proper credentials.
+> ⚠️ We assume we are in a development environement and we create a service account `ades`  on Minikube with cluster admin role. In production, consider setting proper credentials and roles.
 
-Create the role and the binding to the user
+Create ADES service account and get the token
 
 ```console
-kubectl apply -f kubernetes/ades-role.yaml
-kubectl apply -f kubernetes/ades-rolebinding.yaml
+kubectl create serviceaccount ades
+TOKENNAME=`kubectl -n eoepca get serviceaccount/ades -o jsonpath='{.secrets[0].name}'`
+TOKEN=`kubectl -n eoepca get secret $TOKENNAME -o jsonpath='{.data.token}' | base64 -d`
 ```
+
+Create the ades cluster role binding
+
+```console
+kubectl create clusterrolebinding ades-cluster-admin --clusterrole=cluster-admin --serviceaccount=eoepca:ades
 
 ## 4. Create the Kubernetes context for the ADES
 
@@ -117,13 +123,15 @@ kubectl config --kubeconfig=config/kubeconfig set-cluster minikube --server=http
 
 > ⚠️ Note that the `--server` and `--certificate-authority` must correspond to you minikube installation. Replace values accordingly!
 
-
-let's now add the user and creds
+Save the user information and token in the kube config and set the current context
 
 ```console
-kubectl config --kubeconfig=config/kubeconfig set-credentials ades
-kubectl config --kubeconfig=config/kubeconfig set-context ades-context --cluster=minikube --namespace eoepca --user ades
+kubectl config set-context ades-context --kubeconfig=config/kubeconfig --cluster=minikube --namespace eoepca --user ades
+kubectl config set-credentials ades --kubeconfig=config/kubeconfig  --token=$TOKEN
+kubectl config use-context ades-context --kubeconfig=config/kubeconfig
 ```
+
+We have created the kube config file `config/kubeconfig` that will be deployed with the ADES.
 
 That's it, our minikube cluster is now ready for accepting ADES processing jobs.
 
