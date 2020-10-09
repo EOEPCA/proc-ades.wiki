@@ -16,21 +16,21 @@ edit the copied file setting the variables
 
 ```bash
 # this is already set to the volume configured in the docker file
-KUBE_CONFIG=/var/etc/ades/kubeconfig
-# This is the resource manager endpoint of the catalog used for processing results publication
+KUBECONFIG=/var/etc/ades/kubeconfig
+# This is the resource manager endpoint of the catalog used for processing results publication (must be base64 encoded)
 CATALOG_ENDPOINT=http://catalog.example.com/eoepca
-# catalog username
+# catalog username (must be base64 encoded)
 CATALOG_USERNAME=mycatusername
-# catalog password (may be base64 encoded)
+# catalog password (must be base64 encoded)
 CATALOG_APIKEY=mycatapikey
-# This is the resource manager endpoint of the store used for processing results persistent storage (WebDAV)
+# This is the resource manager endpoint of the store used for processing results persistent storage (WebDAV) (must be base64 encoded)
 STORAGE_HOST=store.example.com
-# store username
+# store username (must be base64 encoded)
 STORAGE_USERNAME=mystoreusername
 # store password (may be base64 encoded)
 STORAGE_APIKEY=mystoreapikey
 # kubernetes storage class to be used for provisioning volumes. Must be a persistent volume claim compliant (glusterfs-storage)
-STORAGE_CLASS=standard\
+STORAGE_CLASS=standard
 # Size of the Kubernetes Volumes in gigabytes
 VOLUME_SIZE=4
 ```
