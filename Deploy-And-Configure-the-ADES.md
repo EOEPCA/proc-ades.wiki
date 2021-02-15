@@ -36,7 +36,7 @@ NOTES:
 ```
 
 > 💡 detailed information of all the chart parameter is available 
-> in the [ADES chart README](tree/newbuild/charts/ades)
+> in the [ADES chart README](../blob/develop/charts/ades/README.md)
 
 Check that service is available
 
