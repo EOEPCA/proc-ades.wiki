@@ -9,8 +9,9 @@ If all previous steps were performed successfully, the ADES should be ready to a
 Let's start with a simple OWS WPS GetCapabilities request to check the service is running properly.
 
 ```ssh
-curl -L "http://HOSTNAME:PORT/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
+curl -L "http://HOSTNAME:PORT/WORKSPACE_NAME/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
 ```
+The *WORKSPACE_NAME* corresponds to the user's workspace where all its deployed applications will be stored. If the workspace does not exist, it will be created automatically when the call to the WPS endpoint will be made. 
 
 > ⚠️ HOSTNAME:PORT must be set to your deployment hostname and port
 
@@ -111,7 +112,7 @@ The returned reply should be similar to the following
 Let's do the same using the OGC API - Processes with a REST query
 
 ```ssh
-curl -s -L "http://HOSTNAME:PORT/wps3/processes" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should be

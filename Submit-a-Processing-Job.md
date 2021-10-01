@@ -11,18 +11,45 @@ We first create the job order JSON file `job_order.json` describing our input pa
             "id": "input_reference",
             "input": {
                 "dataType": {
-                    "name": "string"
+                    "name": "application/json"
                 },
-                "value": "https://catalog.terradue.com/sentinel2/search?uid=S2A_MSIL2A_20191216T004701_N0213_R102_T53HPA_20191216T024808"
+                "value": "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a-cogs/items/S2B_36RTT_20191205_0_L2A"
             }
         },
         {
-            "id": "aoi",
+            "id": "input_reference",
+            "input": {
+                "dataType": {
+                    "name": "application/json"
+                },
+                "value": "https://earth-search.aws.element84.com/v0/collections/sentinel-s2-l2a-cogs/items/S2B_36RTT_20191215_0_L2A"
+            }
+        },
+        {
+            "id": "s_expression",
             "input": {
                 "dataType": {
                     "name": "string"
                 },
-                "value": "POLYGON((136.112726861895 -36.227897298303,137.333826362695 -36.2103069464338,137.305145407058 -35.2211228310596,136.099040812374 -35.2380875358202,136.112726861895 -36.227897298303))"
+                "value": "nbr:(/ (- B05 B02) (+ B05 B02))"
+            }
+        },
+                {
+            "id": "s_expression",
+            "input": {
+                "dataType": {
+                    "name": "string"
+                },
+                "value": "ndvi:(/ (- B05 B03) (+ B05 B03))"
+            }
+        },
+                {
+            "id": "s_expression",
+            "input": {
+                "dataType": {
+                    "name": "string"
+                },
+                "value": "ndwi:(/ (- B06 B03) (+ B06 B03))"
             }
         }
     ],
@@ -33,11 +60,11 @@ We first create the job order JSON file `job_order.json` describing our input pa
                 "schema": "string",
                 "encoding": "string"
             },
-            "id": "wf_output",
+            "id": "wf_outputs",
             "transmissionMode": "value"
         }
     ],
-    "mode": "async",
+    "mode": "auto",
     "response": "raw"
 }
 ```
@@ -45,8 +72,8 @@ We first create the job order JSON file `job_order.json` describing our input pa
 Let's submit the job order with a curl command line using the OGC API interface
 
 ```shell script
-curl -v -L -X POST "http://HOSTNAME:PORT/wps3/processes/vegetation_index_/jobs" \
-    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -T test/sample_apps/vegetation-index/job_order.json
+curl -v -L -X POST "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0/jobs" \
+    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -T test/sample_apps/snuggs/job_order.json
 ```
 
 The command line's result should be similar to
@@ -59,7 +86,7 @@ The server replied with a `HTTP 201 created` acknowledging the job sucessfully c
 We also can see the newly created job by querying the current job list.
 
 ```shell script
-curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_/jobs" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0/jobs" -H "accept: application/json"
 ```
 
 And the result should include a new job with the same identifier returned by the job submission query
@@ -75,11 +102,11 @@ And the result should include a new job with the same identifier returned by the
       "links": [
         {
           "Title": "Status location",
-          "href": "/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe"
+          "href": "/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe"
         },
         {
           "Title": "Result location",
-          "href": "/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result"
+          "href": "/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result"
         }
       ]
     }
@@ -94,12 +121,12 @@ We can see 2 links in the response:
 1. A status location where we can poll regurarly the status of this job
  
     ```shell script
-    curl -s -L "https://wps-eoepca-dev.terradue.com/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe" -H "accept: application/json"
+    curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe" -H "accept: application/json"
     ```
 2. A result location available when the job is complete
 
     ```shell script
-    curl -s -L "https://wps-eoepca-dev.terradue.com/watchjob/processes/vegetation_index_/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result" -H "accept: application/json"
+    curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result" -H "accept: application/json"
     ```
 
 This last link will return the following response when the job is complete
