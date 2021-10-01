@@ -1,15 +1,14 @@
+This section guides you through the deployment of an **Application Package** in the ADES.
+Specific pages of this guide or the ADES design describes the application
 
-This section guides you through the deployment of an integrated application in the ADES.
-Specific pages of this guide describes the integrated application
+- What is an [Application Package](https://eoepca.github.io/proc-ades/master/#_application_package) 📦
+- Simple tutorial to [Integrate an Application](Tutorial-Application) 🛠️
 
-- What is an [Integrated Application](Integrated-Application) 📦
-- How to [Integrate an Application]() 🛠️
-
-We assume you have a Integrated Applicattion to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) we will use in this example.
+We assume you have a Application Package to be deployed. Otherwise there is a [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/vegetation-index) we will use in this example.
 
 ## Locating Deploy/Undeploy services
 
-When you had the [ADES running](Running-ADES.md), it already exposes bootstrap services:
+When you had the [ADES running](Running-ADES), it already exposes bootstrap services:
 
 | Service Identifier        | Description                                                                                                                    |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
@@ -27,54 +26,28 @@ For deploying an application as a processing service on the ADES, you need the f
 - A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
 - A JSON document that will be the payload of the deployment request job specifying as input the OWS Context document.
 
-The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/metadata_extractor) folder with
+The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/vegetation-index) folder with
 
-- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/workflow.cwl) : CWL file describing the application workflow
-- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml) : OWS Context file wrapping the application
-- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/deployment.json) : data payload for the deployment request :
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/workflow.cwl) : CWL file describing the application workflow
+- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/ows.xml) : OWS Context file wrapping the application
+- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/vegetation-index/deployment-json.json) : data payload for the deployment request
   
-    ```json
-    {
-        "inputs": [
-            {
-                // Application reference input
-                "id": "applicationPackage",
-                "input": {
-                    "format": {
-                        "mimeType": "application/xml"
-                    },
-                    "value": {
-                        // link to the OWS Context document
-                        "inlineValue": "https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/metadata_extractor/ows.xml"
-                    }
-                }
-            }
-        ],
-        "outputs": [
-            {
-                "format": {
-                    "mimeType": "string",
-                    "schema": "string",
-                    "encoding": "string"
-                },
-                "id": "deployResult",
-                "transmissionMode": "value"
-            }
-        ],
-        "mode": "async",
-        "response": "raw"
-    }
-    ```
 
 Now, we will submit the deployment job as we would do with any other processing services.
 Here is a shell command using curl.
 
 ```shell script
-curl -v -L -X POST "http://localhost/wps3/processes/eoepcaadesdeployprocess/jobs" -H  \
-  "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@deployment.json
+curl -v -L --request POST 'http://HOSTNAME:PORT/wps3/processes' \
+--header 'Accept: application/json' \
+--header 'Content-Type: application/json' \
+--header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6IlJTQTEifQ.eyJhY3RpdmUiOnRydWUsImV4cCI6MTU5MzUxNTU2NSwiaWF0IjoxNTkzNTExOTY1LCJuYmYiOm51bGwsInBlcm1pc3Npb25zIjpbeyJyZXNvdXJjZV9pZCI6ImI3Y2FkZTVjLTM3MmYtNGM4Ny1iZTgyLWE3OTU2NDk4ZTcyOSIsInJlc291cmNlX3Njb3BlcyI6WyJBdXRoZW50aWNhdGVkIiwib3BlbmlkIl0sImV4cCI6MTU5MzUxNTU2NCwicGFyYW1zIjpudWxsfV0sImNsaWVudF9pZCI6IjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSIsInN1YiI6bnVsbCwiYXVkIjoiNjFjZTI4ZDUtYWExNi00ZGRjLTg0MmYtZmNjMTU4ZDMxNWZhIiwiaXNzIjpudWxsLCJqdGkiOm51bGwsInBjdF9jbGFpbXMiOnsiYXVkIjpbIjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSJdLCJzdWIiOlsiZWIzMTQyMWUtMGEyZS00OTBmLWJiYWYtMDk3MWE0ZTliNzhhIl0sInVzZXJfbmFtZSI6WyJyZGlyaWVuem8iXSwiaXNzIjpbImh0dHBzOi8vZW9lcGNhLWRldi5kZWltb3Mtc3BhY2UuY29tIl0sImV4cCI6WyIxNTkzNTE1NTY0Il0sImlhdCI6WyIxNTkzNTExOTY0Il0sIm94T3BlbklEQ29ubmVjdFZlcnNpb24iOlsib3BlbmlkY29ubmVjdC0xLjAiXX19.A8a-SL0mqmQ-tP0lGQN6QIKAcT4l2LcHoIF5avaD4Yk' \
+-T test/sample_apps/vegetation-index/deployment-job.json
 ```
 
-Curl command should proceed this way
+> ⚠️ The `Authorization: Bearer` header value is made up for this guide. This is a `JWT` token containing the identity of the user deploying the application.
+> Once integrated with the user management, the ADES deploys the applications according to the user identified
+
+command output should be similar to
 
 ```text
 >   "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d@deploy.json
@@ -101,142 +74,144 @@ Curl command should proceed this way
 * Connection #0 to host localhost left intact
 ```
 
-So we can see a `HTTP 201 Created` response that acknowledge the creation of the  deployment job of our application
+We can see a `HTTP 201 Created` response that acknowledge the creation of the  deployment job of our application
 
-> 💡 Beware that at this level the application is not yet a processing services. The `HTTP 201 created` refers to the job that is in charge of deploying you application as a service in the ADES. If you want more information about this deployment process and the underlying operations, please refer to the ADES design document, section [Services](https://eoepca.github.io/proc-ades/current/#_ades_core_engine)
+> 💡 Beware that at this level the application is not yet a processing services. The `HTTP 201 created` refers to the job that is in charge of deploying you application as a service in the ADES. If you want more information about this deployment process and the underlying operations, please refer to the ADES design document, section [Services](https://eoepca.github.io/proc-ades/master/#_ades_core_engine)
 
 After few seconds, the new processing service will appear in the list of available services.
 Let's do the the OGC API - Processes listing REST query
 
 ```shell script
-curl -s -L "http://localhost/wps3/processes" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should include
 
 ```json
-...
+[...]
 {
-      "id": "eo_metadata_generation_1_0",
-      "title": "Earth Observation Metadata Generation",
-      "abstract": "Earth Observation Metadata Generation",
-      "version": "1.0.0.0",
-      "jobControlOptions": [
-        "sync-execute",
-        "async-execute",
-        "dismiss"
-      ],
-      "outputTransmission": [
-        "value",
-        "reference"
-      ],
-      "links": [
+    "processes": [
+        [...]
         {
-          "rel": "canonical",
-          "type": "application/json",
-          "title": "Process Description",
-          "href": "/watchjob/processes/eo_metadata_generation_1_0/"
+            "id": "vegetation_index_",
+            "title": "Vegetation index",
+            "abstract": "Vegetation index processor",
+            "jobControlOptions": [
+                "sync-execute",
+                "async-execute",
+                "dismiss"
+            ],
+            "outputTransmission": [
+                "value",
+                "reference"
+            ],
+            "links": [
+                {
+                    "rel": "canonical",
+                    "type": "application/json",
+                    "title": "Process Description",
+                    "href": "/watchjob/processes/vegetation_index_/"
+                }
+            ]
         }
-      ]
-    }
-...
+        [...]
+    ]
+}
+[...]
 ```
 
 Now, let's ask for a more detailed description of the newly deployed processing service
 
 ```shell script
-curl -s -L "http://localhost/wps3/processes/eo_metadata_generation_1_0" -H "accept: application/json"
+curl -s -L "https://wps-eoepca-dev.terradue.com/wps3/processes/vegetation_index_" -H "accept: application/json"
 ```
 
 The web service will return a comprehensive document describing all processing service inputs and outputs as defined by our application.
 
 ```json
 {
-  "process": {
-    "id": "eo_metadata_generation_1_0",
-    "title": "Earth Observation Metadata Generation",
-    "abstract": "Earth Observation Metadata Generation",
-    "version": "1.0.0.0",
-    "jobControlOptions": [
-      "sync-execute",
-      "async-execute",
-      "dismiss"
-    ],
-    "outputTransmission": [
-      "value",
-      "reference"
-    ],
-    "links": [
-      {
-        "rel": "canonical",
-        "type": "application/json",
-        "title": "Execute End Point",
-        "href": "/watchjob/processes/eo_metadata_generation_1_0/jobs/"
-      }
-    ],
-    "inputs": [
-      {
-        "id": "input_file",
-        "title": "EO input file",
-        "abstract": "Mandatory input file to generate metadata for",
-        "minOccurs": "1",
-        "maxOccurs": "0",
-        "input": {
-          "formats": [
+    "process": {
+        "id": "vegetation_index_",
+        "title": "Vegetation index",
+        "abstract": "Vegetation index processor",
+        "jobControlOptions": [
+            "sync-execute",
+            "async-execute",
+            "dismiss"
+        ],
+        "outputTransmission": [
+            "value",
+            "reference"
+        ],
+        "links": [
             {
-              "default": true,
-              "mimeType": "application/json"
-            },
-            {
-              "default": false,
-              "mimeType": "application/json"
-            },
-            {
-              "default": false,
-              "mimeType": "application/yaml"
-            },
-            {
-              "default": false,
-              "mimeType": "application/atom+xml"
-            },
-            {
-              "default": false,
-              "mimeType": "application/opensearchdescription+xml"
+                "rel": "canonical",
+                "type": "application/json",
+                "title": "Execute End Point",
+                "href": "/watchjob/processes/vegetation_index_/jobs/"
             }
-          ]
-        }
-      }
-    ],
-    "outputs": [
-      {
-        "id": "results",
-        "title": "Outputs blah blah",
-        "abstract": "results",
-        "output": {
-          "literalDataDomains": [
+        ],
+        "inputs": [
             {
-              "dataType": {
-                "name": "string"
-              },
-              "valueDefinition": {
-                "anyValue": true
-              }
+                "id": "aoi",
+                "title": "Area of interest",
+                "abstract": "Area of interest in WKT",
+                "minOccurs": "1",
+                "maxOccurs": "1",
+                "input": {
+                    "literalDataDomains": [
+                        {
+                            "dataType": {
+                                "name": "string"
+                            },
+                            "valueDefinition": {
+                                "anyValue": true
+                            }
+                        }
+                    ]
+                }
+            },
+            {
+                "id": "input_reference",
+                "title": "EO product for vegetation index",
+                "abstract": "EO product for vegetation index",
+                "minOccurs": "1",
+                "maxOccurs": "999",
+                "input": {
+                    "formats": [
+                        {
+                            "default": true,
+                            "mimeType": "application/opensearchdescription+xml"
+                        },
+                        {
+                            "default": false,
+                            "mimeType": "application/atom+xml"
+                        },
+                        {
+                            "default": false,
+                            "mimeType": "application/geo+json; profile=stac"
+                        }
+                    ]
+                }
             }
-          ]
-        }
-      }
-    ]
-  }
+        ],
+        "outputs": [
+            {
+                "id": "wf_outputs",
+                "title": "wf_outputs",
+                "output": {
+                    "formats": [
+                        {
+                            "default": true,
+                            "mimeType": "application/json"
+                        }
+                    ]
+                }
+            }
+        ]
+    }
 }
 
 ```
 
-Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-processing-job) to the ADES.
-
-All requests are subject to authentication, all requests without the "JWT" header will be run as "anonymous". The "anonymous"  can't deploy a service.
-
-To perform a simple test you can add the header:
-
-```
--H "Authorization: Bearer eyJhbGciOiJSUzI1NiIsImtpZCI6IlJTQTEifQ.eyJhY3RpdmUiOnRydWUsImV4cCI6MTU5MzUxNTU2NSwiaWF0IjoxNTkzNTExOTY1LCJuYmYiOm51bGwsInBlcm1pc3Npb25zIjpbeyJyZXNvdXJjZV9pZCI6ImI3Y2FkZTVjLTM3MmYtNGM4Ny1iZTgyLWE3OTU2NDk4ZTcyOSIsInJlc291cmNlX3Njb3BlcyI6WyJBdXRoZW50aWNhdGVkIiwib3BlbmlkIl0sImV4cCI6MTU5MzUxNTU2NCwicGFyYW1zIjpudWxsfV0sImNsaWVudF9pZCI6IjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSIsInN1YiI6bnVsbCwiYXVkIjoiNjFjZTI4ZDUtYWExNi00ZGRjLTg0MmYtZmNjMTU4ZDMxNWZhIiwiaXNzIjpudWxsLCJqdGkiOm51bGwsInBjdF9jbGFpbXMiOnsiYXVkIjpbIjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSJdLCJzdWIiOlsiZWIzMTQyMWUtMGEyZS00OTBmLWJiYWYtMDk3MWE0ZTliNzhhIl0sInVzZXJfbmFtZSI6WyJhZG1pbiJdLCJpc3MiOlsiaHR0cHM6Ly9lb2VwY2EtZGV2LmRlaW1vcy1zcGFjZS5jb20iXSwiZXhwIjpbIjE1OTM1MTU1NjQiXSwiaWF0IjpbIjE1OTM1MTE5NjQiXSwib3hPcGVuSURDb25uZWN0VmVyc2lvbiI6WyJvcGVuaWRjb25uZWN0LTEuMCJdfX0.sokxHeXnPZ-aDOULyiOvSDvkAI4zjgp8amjHiZ2b1SupZ5eIdQI_1V8lZ9FzNh_xbhNoGBBizCrv4mAekjU4iVZaFtA9Z7JVmP14bvzal-fNSRBJjr809Y4P3J5n8rOF0mwk2JAsM4gbomrlHLGq1iT3gn8ptYXCE3OOogEG9wFSScnuKcWUbuieRET3BWZLmOdH94XJRaxAP8zHxiI1bNp8NjPETsfTJFHRsN3N1C65G_sOUUb6tSQUwtESFaCNHtA3uU87Q3Yt_-gr4XP5i_dPQ-ftcFJfYmvBF17Fn_PnM0LeaNN4eW9J_giu6E7k-6mxbu8qMwMEHrUGNarB7Q"
-```
+> ⏭️ Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-Processing-Job) to the ADES.

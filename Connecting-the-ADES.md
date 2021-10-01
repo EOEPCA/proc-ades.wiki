@@ -1,68 +1,18 @@
-In this section, we will start the ADES container and check that it is ready to accept requests.
+* ⏬ [ADES Preparation (this page)](#ades-preparation)
+* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
+* ▶️ [Connecting the ADES](Connecting-the-ADES)
+* ⏬ [Deploy an Application](Deploy-an-application)
+* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
 
-# Configure the ADES
+If all previous steps were performed successfully, the ADES should be ready to answer our request
 
-This subsection is optional if you use a local ARGO Kubernetes deployment as described in [this page](ARGO-Kubernetes). The configuration file is already pointing to the local kubernetes proxy.
-
-## Configure Kubernetes endpoints
-
-On the other hand, if you want to connect to a production Kubernetes cluster, you will need to edit the `assets/argo.json` configuration file  before building the `proc-ades` container, or after the build by modifying `/opt/t2config/argo.json` configuration file in the running `proc-ades` container.
-
-The `argo.json` config file is as following
-
-```json
-{
-	"argopath": "/apis/argoproj.io/v1alpha1",
-	"k8Url": "http://localhost:2746",
-	"argoUrl": "http://localhost:8080",
-	"stage": {
-		"in": {
-			"docker": "eoepca/proc-ades-stagein:latest"
-		},
-		"out": {
-			"docker": "eoepca/proc-ades-stageout:latest",
-			"webdav_endpoint": "https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage"
-		}
-	}
-}
-```
-
-with
-
-- **argopath** defining the url path to the argo workflow api 
-- **k8Url** defining the host of the kubernetes api
-- **argoUrl** defining the host of the  argo workflow api
-
-
-## Configure the stage-in/out application container
-
-In the `argo.json` config file another section `stage` contains
-
-- **stage.in.docker** defining the docker image used for the stage in node
-- **stage.out.docker** defining the docker image used for the stage out node
-- **stage.out.webdav_endpoint** defining the webdav external storage endpoint 
-
-The docker images used for this sample application can be found at the following address:
-- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stagein)
-- [https://hub.docker.com/r/eoepca/proc-ades-stagein](https://hub.docker.com/r/eoepca/proc-ades-stageout)
-  
-For further information, please find their dockerfiles in [this folder](https://github.com/EOEPCA/proc-ades/tree/master/assets/dockerfiles)
-
-
-
-# Starting ADES container
-
-Let's start running the ADES container.
-
-```sh
-docker run --rm  -d --name zoo --network host proc-ades:1.0
-```
-
-We will now perform a simple OWS WPS GetCapabilities request to check the service is running properly.
+Let's start with a simple OWS WPS GetCapabilities request to check the service is running properly.
 
 ```ssh
-curl -L  "http://localhost/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
+curl -L "http://HOSTNAME:PORT/zoo/?service=WPS&version=1.0.0&request=GetCapabilities"
 ```
+
+> ⚠️ HOSTNAME:PORT must be set to your deployment hostname and port
 
 The returned reply should be similar to the following
 
@@ -161,7 +111,7 @@ The returned reply should be similar to the following
 Let's do the same using the OGC API - Processes with a REST query
 
 ```ssh
-curl -s -L "http://localhost/wps3/processes" -H "accept: application/json"
+curl -s -L "http://HOSTNAME:PORT/wps3/processes" -H "accept: application/json"
 ```
 
 and the output should be
@@ -266,5 +216,3 @@ and the output should be
 ```
 
 If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
-
-> ⚠️ Please note that started this way, **the ADES is not persistent**. It means that when the container will be shut down, the deployed services and the jobs' information will be lost. If you want to make the ADES persistent, please follow [this page](Make ADES persistent)

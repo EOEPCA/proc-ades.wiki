@@ -1,14 +1,22 @@
-Welcome to the ADES wiki page.
-
 # Getting started ⚡️
 
-## ADES docker image
+* ▶️ [ADES Preparation (this page)](#ades-preparation)
+* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
+* ⏬ [Connecting the ADES](Connecting-the-ADES)
+* ⏬ [Deploy an Application](Deploy-an-application)
+* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
 
-The ADES is is packaged and delivered as a [Docker](https://docker.com) container.
+# ADES Preparation
+
+### Container
+
+The ADES is the main component to deploy.
+
+The ADES is packaged and delivered as a [Docker](https://docker.com) container.
 
 You can either
 
-👷‍♀️ [Build your own docker image from source code](Building-ADES-Container)
+👷‍♀️ [Build and deploy your own ADES](Building-ADES)
 
 or
 
@@ -16,11 +24,14 @@ or
 
 In this guide, we assume using a locally packaged ADES so we will refer to `proc-ades:latest` as the docker image. Please substitute with your image tag.
 
-## ARGO Kubernetes backend
+### Setup Processing Cluster
 
-It is necessary to have a Kubernetes cluster with ARGO already configured and running to use properly ADES processing functionnalities.
-More information and a setup guide with [Minikube](https://github.com/kubernetes/minikube) is available in the wiki page dedicated to [ARGO Kubernetes](ARGO-Kubernetes)
+The ADES is the WPS front-end and the workflow executor back-end but it uses a cluster to submit the workflow for the actual execution.
+The ADES currently supports **Kubernetes API** to provision virtual machine (aka **pods**) for the processing execution.
 
-## Run the ADES and start processing !
+The present guide assumes you have a Kubernetes cluster configured and running to use properly ADES processing functionnalities.
+If you already have a Kubernetes cluster ready, go directly to the next section for configuring the ADES
 
-Go to [Running ADES](Running-ADES) to start with processing services!
+If you do not have a kubernetes cluster, please follow the [Minikube Setup Guide](Minikube-Setup-Guide) for installing and configuring a [Minikube](https://github.com/kubernetes/minikube) cluster locally.
+
+> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
