@@ -12,11 +12,37 @@ For instance, let's create namespace `eoepca`
 kubectl create namespace eoepca
 ```
 
+## Setup stage-in and stage-out phases
+
+By default, the stage-in and stage-out phases are not set in the ADES.
+To get started, we strongly recommend to use the provided [stage-in](https://github.com/EOEPCA/proc-ades/blob/develop/charts/ades/files/cwl/stagein/terradue_stars_t2_latest.cwl) and [stage-out](https://github.com/EOEPCA/proc-ades/blob/develop/charts/ades/files/cwl/stageout/terradue_stars_latest.cwl) CWLs contained in this repository.
+
+The recommended stage-out CWL requires an S3 compatible storage to be configured.
+
+> 💡 If you do not have one, please follow the [MinIO Quickstart Guide](https://docs.min.io/docs/minio-quickstart-guide.html) for installing and configuring a MinIO standalone server which is a lightweight S3 compatible object storage, optimal for testing and early development.
+
+To configure the S3 object storage where the processing results will be stored, uncomment and modify the configuration parameters regarding the stage out in the `chart/ades/values.yaml` file as follows:
+
+```
+workflowExecutor:
+  inputs:
+
+    STAGEOUT_AWS_SERVICEURL: https://mys3repositoryendpoint.com
+    STAGEOUT_AWS_ACCESS_KEY_ID: myAccesKeyId
+    STAGEOUT_AWS_SECRET_ACCESS_KEY: mySecretAccessKey
+    STAGEOUT_AWS_REGION: RegionOne
+    STAGEOUT_OUTPUT: s3://processing_results
+```
+
+
+
 ## Deploy using Helm
+
+
 
 The ADES is "installed" via helm specifying an optional "release name".
 
-for instance, we will install the ADES with the name `ades`
+for instance, we will install the ADES with the name `ades`.
 
 ```console
 $ helm install ades charts/ades/ \
