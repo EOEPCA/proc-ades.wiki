@@ -132,9 +132,17 @@ We can see 2 links in the response:
 This last link will return the following response when the job is complete
 
 ```json
-{'stac:catalog': {'href': 'https://nx10438.your-storageshare.de/remote.php/dav/files/eoepca-demo-storage/wf-056b6f50-f33b-11ea-a022-0a580a8303a3/stac-results/catalog.json'}, 'opensearch': {'href': 'https://catalog.terradue.com/eoepca', 'query': [{'{geo:uid}': '3298862ffa9a4066e2eb5cd8f1c5dd20'}, {'{geo:uid}': 'ba28949a71bbcd0352aa56090eb16ee7'}, {'{geo:uid}': '02e80a9c0b84e97f4b83534887bd705f'}]}}
+{
+    "outputs": [
+        {
+            "id": "wf_outputs",
+            "time": "2021-09-30T16:03:42.801714Z",
+            "value": {
+                "inlineValue": "{\"StacCatalogUri\": \"s3://ada6b03cde1846678c9ac78dfb4067c6:demo-user-bob/wf-4df4c428-21f3-11ec-9c97-4aeb5f6e9bf7/catalog.json\"}"
+            }
+        }
+    ]
+}
 ```
 
-It includes a link to the catalog entry of the result and a link to the resource manager hosting the processing results. In the current ADES version, the result is uploaded to a Nextcloud file server where the results files can be simply downloaded
-
-
+It includes a link to the catalog entry of the result and a link to the resource manager hosting the processing results.
