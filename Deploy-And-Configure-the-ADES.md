@@ -19,7 +19,9 @@ The ADES is "installed" via helm specifying an optional "release name".
 for instance, we will install the ADES with the name `ades`
 
 ```console
-$ helm install --name ades . --namespace eoepca
+$ helm install ades charts/ades/ \
+--set-file workflowExecutor.stageout.cwl=charts/ades/files/cwl/stageout/terradue_stars_latest.cwl \
+--set-file workflowExecutor.stagein.cwl=charts/ades/files/cwl/stagein/terradue_stars_t2_latest.cwl --namespace eoepca
 ```
 
 the output should look like this
