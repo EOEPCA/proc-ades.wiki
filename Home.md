@@ -34,9 +34,6 @@ If you already have a Kubernetes cluster ready, go directly to the next section 
 
 If you do not have a kubernetes cluster, please follow the [Minikube Setup Guide](Minikube-Setup-Guide) for installing and configuring a [Minikube](https://github.com/kubernetes/minikube) cluster locally.
 
-### Setup an S3 object storage for storing processing results
 
-The present guide assumes you have an S3 compatible object storage where the ADES will store the results of the workflow processing execution.
-If you do not have one, please follow the [MinIO Quickstart Guide](https://docs.min.io/docs/minio-quickstart-guide.html) for installing and configuring a MinIO standalone server which is a lightweight S3 compatible object storage, optimal for testing and early development.
 
 > ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
