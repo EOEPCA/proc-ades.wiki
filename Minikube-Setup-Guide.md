@@ -76,7 +76,7 @@ sudo apt-get update
 sudo apt-get install helm
 ```
 
-## 3. Create a user for the ADES in Kubernetes
+## 4. Create a user for the ADES in Kubernetes
 
 Now we have a kubernetes instance running properly, we will create a user and a role dedicated for the ADES in the cluster.
 
