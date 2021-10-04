@@ -20,19 +20,21 @@ for instance, we will install the ADES with the name `ades`
 
 ```console
 $ helm install --name ades . --namespace eoepca
-...
-  rules:
-    - host: "ades.eoepca.com"
-      http:
-        paths:
-          - path: /
-            backend:
-              serviceName: ades
-              servicePort: 80
+```
 
+the output should look like this
+```
+NAME: ades
+LAST DEPLOYED: Fri Oct  1 15:24:07 2021
+NAMESPACE: eoepca
+STATUS: deployed
+REVISION: 1
 NOTES:
 1. Get the application URL by running these commands:
-  https://ades.eoepca.com/
+  export POD_NAME=$(kubectl get pods --namespace eoepca -l "app.kubernetes.io/name=ades,app.kubernetes.io/instance=ades" -o jsonpath="{.items[0].metadata.name}")
+  echo "Visit http://127.0.0.1:8080 to use your application"
+  kubectl --namespace eoepca port-forward $POD_NAME 8080:80
+
 ```
 
 > 💡 detailed information of all the chart parameter is available 
@@ -64,5 +66,13 @@ Your service is available at port 32100 of the node
 > |-----------|------|-------------|-------------------------|
 > 🎉  Opening service eoepca/ades in default browser...
 > ```
+
+Get the application URL by running these commands:
+  ```sh
+  export POD_NAME=$(kubectl get pods --namespace eoepca -l "app.kubernetes.io/name=ades,app.kubernetes.io/instance=ades" -o jsonpath="{.items[0].metadata.name}")
+
+  kubectl --namespace eoepca port-forward $POD_NAME 8080:80 &
+```
+
 
 > ⏭️ Next step: [Deploy an Application](Deploy-an-application)

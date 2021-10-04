@@ -1,18 +1,19 @@
 This section describes setp by setp how to install and configure a local [Kubernetes](https://kubernetes.io) cluster using [Minikube](https://github.com/kubernetes/minikube).
 
-This kind of deployment is intented for local development and testing purposes.
+This kind of deployment is intented for local development and testing purposes. We ask you to refer to the Kubernetes documentation for a production environment
+
+- https://kubernetes.io/docs/setup/production-environment
 
 ## 1. Install Minikube
 
 To install minikube, execute the following shell script
 
 ```shell script
-curl -Lo minikube https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64 && chmod +x minikube
-sudo mkdir -p /usr/local/bin/
-sudo install minikube /usr/local/bin/
+curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+sudo install minikube-linux-amd64 /usr/local/bin/minikube
 ```
 
-For further information please refer to https://kubernetes.io/docs/tasks/tools/install-minikube/
+For further information please refer to https://minikube.sigs.k8s.io/docs/start/
 
 Run the following command to start up a local Kubernetes cluster
 
@@ -21,18 +22,19 @@ minikube start
 ```
 
 ```text
-😄  minikube v1.11.0 on Ubuntu 19.10
-✨  Automatically selected the docker driver
+😄  minikube v1.23.2 on Ubuntu 20.04 (kvm/amd64)
+✨  Automatically selected the docker driver. Other choices: none, ssh
 👍  Starting control plane node minikube in cluster minikube
 🚜  Pulling base image ...
-💾  Downloading Kubernetes v1.18.3 preload ...
-    > preloaded-images-k8s-v3-v1.18.3-docker-overlay2-amd64.tar.lz4: 526.01 MiB
-🔥  Creating docker container (CPUs=2, Memory=3900MB) ...
-🐳  Preparing Kubernetes v1.18.3 on Docker 19.03.2 ...
-    ▪ kubeadm.pod-network-cidr=10.244.0.0/16
+🔥  Creating docker container (CPUs=2, Memory=2200MB) ...
+🐳  Preparing Kubernetes v1.22.2 on Docker 20.10.8 ...
+    ▪ Generating certificates and keys ...
+    ▪ Booting up control plane ...
+    ▪ Configuring RBAC rules ...
 🔎  Verifying Kubernetes components...
-🌟  Enabled addons: default-storageclass, storage-provisioner
-🏄  Done! kubectl is now configured to use "minikube"
+    ▪ Using image gcr.io/k8s-minikube/storage-provisioner:v5
+🌟  Enabled addons: storage-provisioner, default-storageclass
+🏄  Done! kubectl is now configured to use "minikube" cluster and "default" namespace by default
 ```
 
 Once minikube start finishes, run the command below to check the status of the cluster:
@@ -60,6 +62,18 @@ To install kubectl execute the following commands:
 curl -LO https://storage.googleapis.com/kubernetes-release/release/`curl -s https://storage.googleapis.com/kubernetes-release/release/stable.txt`/bin/linux/amd64/kubectl
 chmod +x ./kubectl
 sudo mv ./kubectl /usr/local/bin/kubectl
+```
+
+## 3. Install helm
+
+To install helm execute the following commands:
+
+```sh
+curl https://baltocdn.com/helm/signing.asc | sudo apt-key add -
+sudo apt-get install apt-transport-https --yes
+echo "deb https://baltocdn.com/helm/stable/debian/ all main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+sudo apt-get update
+sudo apt-get install helm
 ```
 
 ## 3. Create a user for the ADES in Kubernetes
