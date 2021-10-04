@@ -1,6 +1,6 @@
 In this section, we will start the ADES container and check that it is ready to accept requests.
 We use the [Helm](https://helm.sh/) charts for deploying the ADES.
-Be sure tou have helm tool v3 installed properly or install it following [this guide](https://helm.sh/docs/intro/install/)
+Be sure tou have helm tool v3 installed properly or install it following [this guide](https://helm.sh/docs/intro/install/).
 
 ## Create a dedicated namespace for the ADES
 
