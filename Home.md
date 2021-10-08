@@ -30,7 +30,7 @@ The ADES is the WPS front-end and the workflow executor back-end but it uses a c
 The ADES currently supports **Kubernetes API** to provision virtual machine (aka **pods**) for the processing execution.
 
 The present guide assumes you have a Kubernetes cluster configured and running to use properly ADES processing functionnalities.
-If you already have a Kubernetes cluster ready, go directly to the next section for configuring the ADES
+If you already have a Kubernetes cluster ready, go directly to the next section for configuring the ADES.
 
 If you do not have a kubernetes cluster, please follow the [Minikube Setup Guide](Minikube-Setup-Guide) for installing and configuring a [Minikube](https://github.com/kubernetes/minikube) cluster locally.
 
