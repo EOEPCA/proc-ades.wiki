@@ -210,4 +210,4 @@ and the output should be
 }
 ```
 
-If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy an application)
+If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy&#32;an&#32;application)
