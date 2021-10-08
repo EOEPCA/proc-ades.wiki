@@ -215,4 +215,4 @@ The web service will return a comprehensive document describing all processing s
 }
 ```
 
-> ⏭️ Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit a processing job) to the ADES.
+> ⏭️ Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit&#32;a&#32;processing&#32;job) to the ADES.
