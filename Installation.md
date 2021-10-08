@@ -9,6 +9,6 @@ Be sure tou have all the prerequisistes setup before starting the installation.
 
 ## Contents
 1. [Prerequisites](Prerequisites)
-1. [Install on a Kubernetes Cluster](Install on a Kubernetes Cluster)
-1. [Install on a Minikube Cluster](Install on a Minikube Cluster)
-1. [Build from source](Build from source)
+1. [Install on a Kubernetes Cluster](Install&#32;on&#32;a&#32;Kubernetes&#32;Cluster)
+1. [Install on a Minikube Cluster](Install&#32;on&#32;a&#32;Minikube&#32;Cluster)
+1. [Build from source](Build&#32;from&#32;source)
