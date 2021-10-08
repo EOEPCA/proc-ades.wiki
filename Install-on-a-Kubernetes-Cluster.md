@@ -93,4 +93,4 @@ Get the application URL by running these commands:
   kubectl --namespace eoepca port-forward $POD_NAME 8080:80 &
 ```
 
-The Ades is now deployed on your Kubernetes cluster and is ready to use. The WPS endpoint is reachable on the port 8080, to see how to make a request please proceed to the section [Get Started](Get Started).
+The Ades is now deployed on your Kubernetes cluster and is ready to use. The WPS endpoint is reachable on the port 8080, to see how to make a request please proceed to the section [Get Started](Get&#32;Started).
