@@ -1,39 +1,7 @@
-# Getting started ⚡️
+## About The Project
 
-* ▶️ [ADES Preparation (this page)](#ades-preparation)
-* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
-* ⏬ [Connecting the ADES](Connecting-the-ADES)
-* ⏬ [Deploy an Application](Deploy-an-application)
-* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
+The Processing & Chaining domain area provides an extensible repository of processing functions, tools and applications that can be discovered by search query, invoked individually, and utilised in workflows. ADES is responsible for the execution of the processing service through both a [OGC WPS 1.0 & 2.0 OWS service](https://www.ogc.org/standards/wps) and an [OGC Processes REST API](https://github.com/opengeospatial/wps-rest-binding). The processing request are executed within the target Exploitation Platform (i.e., the one that is close to the data).
 
-# ADES Preparation
+The ADES software uses [ZOO-Project](http://zoo-project.org/) as the main framework for exposing the OGC compliant web services. The [ZOO-kernel](http://zoo-project.org/docs/kernel/) powering the web services is included in the software package.
 
-### Container
-
-The ADES is the main component to deploy.
-
-The ADES is packaged and delivered as a [Docker](https://docker.com) container.
-
-You can either
-
-👷‍♀️ [Build and deploy your own ADES](Building-ADES)
-
-or
-
-🚢 Use the [latest release version](https://github.com/EOEPCA/proc-ades/releases) available on Docker Hub as [eoepca/proc-ades:latest](https://hub.docker.com/r/eoepca/proc-ades)
-
-In this guide, we assume using a locally packaged ADES so we will refer to `proc-ades:latest` as the docker image. Please substitute with your image tag.
-
-### Setup Processing Cluster
-
-The ADES is the WPS front-end and the workflow executor back-end but it uses a cluster to submit the workflow for the actual execution.
-The ADES currently supports **Kubernetes API** to provision virtual machine (aka **pods**) for the processing execution.
-
-The present guide assumes you have a Kubernetes cluster configured and running to use properly ADES processing functionnalities.
-If you already have a Kubernetes cluster ready, go directly to the next section for configuring the ADES.
-
-If you do not have a kubernetes cluster, please follow the [Minikube Setup Guide](Minikube-Setup-Guide) for installing and configuring a [Minikube](https://github.com/kubernetes/minikube) cluster locally.
-
-
-
-> ⏭️ Next step: [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
+The ADES functions are designed to perform the processing and chaining function on a [Kubernetes](https://kubernetes.io) cluster using the [Calrissian Tool](https://github.com/Duke-GCB/calrissian). Calrissian uses CWL, that is a robust workflow engine, over Kubernetes that enables the implementation of each step in a workflow as a container. It provides simple, flexible mechanisms for specifying constraints between the steps in a workflow and artifact management for linking the output of any step as an input to subsequent steps.

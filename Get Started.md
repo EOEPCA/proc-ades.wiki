@@ -1,10 +1,4 @@
-* ⏬ [ADES Preparation (this page)](#ades-preparation)
-* ⏬ [Deploy and Configure the ADES](Deploy-And-Configure-the-ADES)
-* ▶️ [Connecting the ADES](Connecting-the-ADES)
-* ⏬ [Deploy an Application](Deploy-an-application)
-* ⏬ [Submit a Processing Job](Submit-a-Processing-Job)
-
-If all previous steps were performed successfully, the ADES should be ready to answer our request
+If the installation was successfull, the ADES should be ready to answer our request
 
 Let's start with a simple OWS WPS GetCapabilities request to check the service is running properly.
 
@@ -216,4 +210,4 @@ and the output should be
 }
 ```
 
-If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy-an-application)
+If the above HTTP calls are returning a proper result, we are good to move to [Deploy an application](Deploy an application)

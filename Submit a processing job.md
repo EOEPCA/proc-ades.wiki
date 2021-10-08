@@ -1,4 +1,4 @@
-In this section, we will create a processing job a from the previously [deployed application](Deploy-an-application).
+In this section, we will create a processing job a from the previously [deployed application](Deploy an application).
 
 ## Prepare the job order payload
 
@@ -71,7 +71,7 @@ We first create the job order JSON file `job_order.json` describing our input pa
 
 Let's submit the job order with a curl command line using the OGC API interface
 
-```shell script
+```sh
 curl -v -L -X POST "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0/jobs" \
     -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -T test/sample_apps/snuggs/job_order.json
 ```
@@ -85,7 +85,7 @@ The server replied with a `HTTP 201 created` acknowledging the job sucessfully c
 
 We also can see the newly created job by querying the current job list.
 
-```shell script
+```sh
 curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0/jobs" -H "accept: application/json"
 ```
 
@@ -120,12 +120,12 @@ We can see 2 links in the response:
 
 1. A status location where we can poll regurarly the status of this job
  
-    ```shell script
+    ```sh
     curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe" -H "accept: application/json"
     ```
 2. A result location available when the job is complete
 
-    ```shell script
+    ```sh
     curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/watchjob/processes/snuggs-0_3_0/jobs/06223bbe-9e9e-11ea-8f64-a0c5899f98fe/result" -H "accept: application/json"
     ```
 

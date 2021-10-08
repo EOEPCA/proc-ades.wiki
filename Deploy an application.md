@@ -35,7 +35,7 @@ The input files used for this guide are present in the [sample application](http
 Now, we will submit the deployment job as we would do with any other processing services. 
 Here is a shell command using curl.
 
-```shell script
+```sh
 curl -v -L --request POST 'http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes' \
 --header 'Accept: application/json' \
 --header 'Content-Type: application/json' \
@@ -85,7 +85,7 @@ We can see a `HTTP 201 Created` response that acknowledge the creation of the  d
 After few seconds, the new processing service will appear in the list of available services.
 Let's do the the OGC API - Processes listing REST query
 
-```shell script
+```sh
 curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes" -H "accept: application/json"
 ```
 
@@ -127,7 +127,7 @@ and the output should include
 
 Now, let's ask for a more detailed description of the newly deployed processing service
 
-```shell script
+```sh
 curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0" -H "accept: application/json"
 ```
 
@@ -215,4 +215,4 @@ The web service will return a comprehensive document describing all processing s
 }
 ```
 
-> ⏭️ Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit-a-Processing-Job) to the ADES.
+> ⏭️ Our application is now deployed as a processing service, it is time to [Submit a processing job](Submit a processing job) to the ADES.
