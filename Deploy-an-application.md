@@ -26,7 +26,7 @@ For deploying an application as a processing service on the ADES, you need the f
 - A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
 - A JSON document that will be the payload of the deployment request job specifying as input the OWS Context document.
 
-The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/vegetation-index) folder with
+The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/snuggs) folder with
 
 - [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/snuggs/workflow.cwl) : CWL file describing the application workflow
 - [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/snuggs/deployment-json.json) : data payload for the deployment request
