@@ -4,7 +4,7 @@
     * [Install Docker](Prerequisites#install-docker)
     * [Install Kubectl](Prerequisites#1-install-kubectl)
     * [Install Helm](Prerequisites#2-install-helm)
-    * [Setup a Minio S3 Object Storage on kubernetes (optional)](Prerequisites#3-minio-setup)
+    * [Setup a Minio S3 Object Storage on kubernetes (optional)](Prerequisites#3-setup-a-minio-s3-object-storage-on-kubernetes-optional)
   * [Install on a Kubernetes Cluster](Install&#32;on&#32;a&#32;Kubernetes&#32;Cluster)
   * [Install on a Minikube Cluster](Install&#32;on&#32;a&#32;Minikube&#32;Cluster)
   * [Build from source](Build&#32;from&#32;source)
