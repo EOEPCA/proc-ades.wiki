@@ -1,5 +1,3 @@
-# Stage-in and Stage-out interfaces
-
 ## Stage-in
 
 Staging in the data is the first step in the data processing. Data is pulled from available sources, such as resource catalogues.
