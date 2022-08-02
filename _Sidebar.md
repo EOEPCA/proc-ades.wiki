@@ -8,6 +8,7 @@
   * [Install on a Kubernetes Cluster](Install&#32;on&#32;a&#32;Kubernetes&#32;Cluster)
   * [Install on a Minikube Cluster](Install&#32;on&#32;a&#32;Minikube&#32;Cluster)
   * [Build from source](Build&#32;from&#32;source)
+  * [Stage-in and Stage-out Interfaces](Stagein&#32;Stageout&#32;Interfaces)
 * [Get Started](Get&#32;Started)
 * [Deploy an application](Deploy&#32;an&#32;application)
 * [Submit a processing job](Submit&#32;a&#32;processing&#32;job)
