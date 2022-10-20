@@ -11,4 +11,6 @@
   * [Stage-in and Stage-out Interfaces](Stagein&#32;Stageout&#32;Interfaces)
 * [Get Started](Get&#32;Started)
 * [Deploy an application](Deploy&#32;an&#32;application)
+  * [v1.0](Deploy&#32;an&#32;application&#32;an&#32;on&#32;an&#32;Ades&#32;an&#32;1.0)
+  * [v2.0](Deploy&#32;an&#32;application&#32;an&#32;on&#32;an&#32;Ades&#32;an&#32;2.0)
 * [Submit a processing job](Submit&#32;a&#32;processing&#32;job)
