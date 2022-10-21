@@ -34,7 +34,7 @@ curl -v -L --request POST 'http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes' \
 
 The input files used in this example are available in the [snuggs sample application](https://github.com/EOEPCA/proc-ades/tree/main/test/sample_apps/v2/snuggs) folder which includes:
 
-- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/v2/snuggs/workflow.cwl) : CWL file describing the application workflow
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/workflow.cwl) : CWL file describing the application workflow
 - [app-deploy-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/app-deploy-body.json) : data payload for the deployment request
 - [app-execute-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/v2/sample_apps/snuggs/app-execute-body.json) : data payload for the execution request
 - [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/ows.xml) (Optional) : OWS Context file wrapping the application
