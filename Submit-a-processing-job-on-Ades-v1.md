@@ -4,11 +4,7 @@ A HTTP POST request to the execution-endpoint creates a new job. The inputs and 
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} |<ul>
-  <li>Accept: application/json</li>
-  <li>Content-Type: application/json</li>
-  <li>(Optional) Authorization: Bearer ***</li>
-</ul> | 201
+|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} | <ul><li>Accept: application/json</li><li>Content-Type: application/json</li><li>(Optional) Authorization: Bearer ***</li></ul> | 201
 
 **Request payload body**:
 ```json
