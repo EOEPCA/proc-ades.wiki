@@ -1,27 +1,67 @@
-## Submitting the application for deployment
+## Deploy an application
 
 For deploying an application as a processing service on the ADES, you need the following items:
 
 - A [Common Workflow Language (CWL)](https://www.commonwl.org/) file describing the application workflow with commands, inputs, outputs...
-- A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
+- (optional) A [OGC Web Services Context Document (OWS Context)](http://www.owscontext.org/) describing the application resources and referencing the previously listed CWL file
 - A JSON document that will be the payload of the deployment request job specifying as input the OWS Context document.
 
-The input files used for this guide are present in the [sample application](https://github.com/EOEPCA/proc-ades/tree/develop/test/sample_apps/snuggs) folder with
 
-- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/snuggs/workflow.cwl) : CWL file describing the application workflow
-- [deployment.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/snuggs/deployment-json.json) : data payload for the deployment request
-- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/snuggs/ows.xml) (Optional) : OWS Context file wrapping the application
+| Method  | Path | Headers | Status Code
+|---|---|---|---|
+|POST| /{WORKSPACE_NAME}/wps3/processes | Accept: application/json | 201
+||| Content-Type: application/json
+||| (Optional) Authorization: Bearer ***
 
-Now, we will submit the deployment job as we would do with any other processing services. 
-Here is a shell command using curl.
+**Request payload body**:
+```json
+{
+  "inputs": [
+    {
+      "id": "applicationPackage",
+      "input": {
+        "format": {
+          "mimeType": "application/cwl"
+        },
+        "value": {
+          "href": {URL to CWL or to OWS context file}
+        }
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "format": {
+        "mimeType": "string",
+        "schema": "string",
+        "encoding": "string"
+      },
+      "id": "deployResult",
+      "transmissionMode": "value"
+    }
+  ],
+  "mode": "auto",
+  "response": "raw"
+}
+```
+**App deploy example**:
+
+Following is an example of how to to deploy a processing service application using curl. 
 
 ```sh
 curl -v -L --request POST 'http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes' \
 --header 'Accept: application/json' \
 --header 'Content-Type: application/json' \
 --header 'Authorization: Bearer eyJhbGciOiJIUzI1NiIsImtpZCI6IlJTQTEifQ.eyJhY3RpdmUiOnRydWUsImV4cCI6MTU5MzUxNTU2NSwiaWF0IjoxNTkzNTExOTY1LCJuYmYiOm51bGwsInBlcm1pc3Npb25zIjpbeyJyZXNvdXJjZV9pZCI6ImI3Y2FkZTVjLTM3MmYtNGM4Ny1iZTgyLWE3OTU2NDk4ZTcyOSIsInJlc291cmNlX3Njb3BlcyI6WyJBdXRoZW50aWNhdGVkIiwib3BlbmlkIl0sImV4cCI6MTU5MzUxNTU2NCwicGFyYW1zIjpudWxsfV0sImNsaWVudF9pZCI6IjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSIsInN1YiI6bnVsbCwiYXVkIjoiNjFjZTI4ZDUtYWExNi00ZGRjLTg0MmYtZmNjMTU4ZDMxNWZhIiwiaXNzIjpudWxsLCJqdGkiOm51bGwsInBjdF9jbGFpbXMiOnsiYXVkIjpbIjYxY2UyOGQ1LWFhMTYtNGRkYy04NDJmLWZjYzE1OGQzMTVmYSJdLCJzdWIiOlsiZWIzMTQyMWUtMGEyZS00OTBmLWJiYWYtMDk3MWE0ZTliNzhhIl0sInVzZXJfbmFtZSI6WyJyZGlyaWVuem8iXSwiaXNzIjpbImh0dHBzOi8vZW9lcGNhLWRldi5kZWltb3Mtc3BhY2UuY29tIl0sImV4cCI6WyIxNTkzNTE1NTY0Il0sImlhdCI6WyIxNTkzNTExOTY0Il0sIm94T3BlbklEQ29ubmVjdFZlcnNpb24iOlsib3BlbmlkY29ubmVjdC0xLjAiXX19.A8a-SL0mqmQ-tP0lGQN6QIKAcT4l2LcHoIF5avaD4Yk' \
--T test/sample_apps/snuggs/deployment-job.json
+-d "@test/sample_apps/v1/snuggs/app-deploy-body.json"
 ```
+
+The input files used in this example are available in the [snuggs sample application](https://github.com/EOEPCA/proc-ades/tree/main/test/sample_apps/v1/snuggs) folder which includes:
+
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/develop/test/sample_apps/v1/snuggs/workflow.cwl) : CWL file describing the application workflow
+- [app-deploy-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v1/snuggs/app-deploy-body.json) : data payload for the deployment request
+- [app-execute-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v1/snuggs/app-execute-body.json) : data payload for the execution request
+- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v1/snuggs/ows.xml) (Optional) : OWS Context file wrapping the application
 
 The *WORKSPACE_NAME* corresponds to the user's workspace where all its deployed applications will be stored. If the workspace does not exist, it will be created automatically when the call to the WPS endpoint will be made. 
 
@@ -65,6 +105,11 @@ We can see a `HTTP 201 Created` response that acknowledge the creation of the  d
 After few seconds, the new processing service will appear in the list of available services.
 Let's do the the OGC API - Processes listing REST query
 
+| Method  | Path | Headers | Status Code
+|---|---|---|---|
+|GET | /{WORKSPACE_NAME}/wps3/processes | Accept: application/json | 200
+
+
 ```sh
 curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes" -H "accept: application/json"
 ```
@@ -106,6 +151,10 @@ and the output should include
 ```
 
 Now, let's ask for a more detailed description of the newly deployed processing service
+
+| Method  | Path | Headers | Status Code
+|---|---|---|---|
+|GET | /{WORKSPACE_NAME}/wps3/processes/snuggs-0_3_0 | Accept: application/json | 200
 
 ```sh
 curl -s -L "http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes/snuggs-0_3_0" -H "accept: application/json"
