@@ -32,12 +32,12 @@ curl -v -L --request POST 'http://HOSTNAME:PORT/WORKSPACE_NAME/wps3/processes' \
 -d "@test/sample_apps/v2/snuggs/app-deploy-body.json"
 ```
 
-The input files used in this example are available in the [snuggs sample application](https://github.com/EOEPCA/proc-ades/tree/main/test/sample_apps/v2/snuggs) folder which includes:
+The input files used in this example are available in the [snuggs sample application](https://github.com/EOEPCA/proc-ades/tree/master/test/sample_apps/v2/snuggs) folder which includes:
 
-- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/workflow.cwl) : CWL file describing the application workflow
-- [app-deploy-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/app-deploy-body.json) : data payload for the deployment request
-- [app-execute-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/v2/sample_apps/snuggs/app-execute-body.json) : data payload for the execution request
-- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/main/test/sample_apps/v2/snuggs/ows.xml) (Optional) : OWS Context file wrapping the application
+- [workflow.cwl](https://raw.githubusercontent.com/EOEPCA/proc-ades/master/test/sample_apps/v2/snuggs/workflow.cwl) : CWL file describing the application workflow
+- [app-deploy-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/master/test/sample_apps/v2/snuggs/app-deploy-body.json) : data payload for the deployment request
+- [app-execute-body.json](https://raw.githubusercontent.com/EOEPCA/proc-ades/master/test/v2/sample_apps/snuggs/app-execute-body.json) : data payload for the execution request
+- [ows.xml](https://raw.githubusercontent.com/EOEPCA/proc-ades/master/test/sample_apps/v2/snuggs/ows.xml) (Optional) : OWS Context file wrapping the application
 
 The *WORKSPACE_NAME* corresponds to the user's workspace where all its deployed applications will be stored. If the workspace does not exist, it will be created automatically when the call to the WPS endpoint will be made. 
 
