@@ -4,7 +4,7 @@ A HTTP POST request to the execution-endpoint creates a new job. The inputs and 
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} | * Accept: application/json <br>  * Content-Type: application/json <br> * (Optional) Authorization: Bearer ***| 201
+|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} | <ul><li>Accept: application/json</li><li>Content-Type: application/json</li><li>(Optional) Authorization: Bearer ***</li></ul>| 201
 
 **Request payload body**:
 ```json
@@ -41,7 +41,7 @@ We then submit the job order with a curl command line using the OGC API interfac
 
 ```sh
 curl -v -L -X POST "http://{HOSTNAME:PORT}/{WORKSPACE_NAME}/wps3/processes/snuggs-0_3_0/jobs" \
-    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d "@test/sample_apps/v2/snuggs/job_order.json"
+    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d "@test/sample_apps/v2/snuggs/app-execute-payload.json"
 ```
 
 The command line's result should be similar to

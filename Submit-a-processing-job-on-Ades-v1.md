@@ -197,11 +197,11 @@ It includes a link to the catalog entry of the result and a link to the resource
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID} | Accept: application/json <br> Content-Type: application/json | 200
+|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID} | <ul><li>Accept: application/json</li><li>Content-Type: application/json</li></ul> | 200
 
 
 **Get Results**
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID}/result | Accept: application/json <br> Content-Type: application/json | 200
+|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID}/result | <ul><li>Accept: application/json</li><li>Content-Type: application/json</li></ul> | 200

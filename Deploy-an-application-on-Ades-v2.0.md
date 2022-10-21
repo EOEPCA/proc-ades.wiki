@@ -9,9 +9,7 @@ For deploying an application as a processing service on the ADES, you need the f
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|POST| /{WORKSPACE_NAME}/wps3/processes | Accept: application/json | 201
-||| Content-Type: application/json
-||| (Optional) Authorization: Bearer ***
+|POST| /{WORKSPACE_NAME}/wps3/processes | <ul><li>Accept: application/json</li><li>Content-Type: application/json</li><li>(Optional) Authorization: Bearer ***</li></ul> | 201
 
 **Request payload body**:
 ```json
