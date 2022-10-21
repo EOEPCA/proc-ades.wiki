@@ -4,9 +4,8 @@ A HTTP POST request to the execution-endpoint creates a new job. The inputs and 
 
 | Method  | Path | Headers | Status Code
 |---|---|---|---|
-|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} | Accept: application/json | 201
-||| Content-Type: application/json
-||| (Optional) Authorization: Bearer ***
+|POST| /{WORKSPACE_NAME}/wps3/processes/{PROCESS_ID} | Accept: application/json <br> Content-Type: application/json <br> (Optional) Authorization: Bearer ***
+ | 201
 
 **Request payload body**:
 ```json
@@ -185,7 +184,7 @@ This last link will return the following response when the job is complete.
             "id": "wf_outputs",
             "time": "2021-09-30T16:03:42.801714Z",
             "value": {
-                "inlineValue": "{\"StacCatalogUri\": \"s3://processingresults/wf-4df4c428-21f3-11ec-9c97-4aeb5f6e9bf7/catalog.json\"}"
+                "inlineValue": "{\"StacCatalogUri\": \"s3://processingresults/wf-76d50612-513d-11ed-888e-32db482e8b42/catalog.json\"}"
             }
         }
     ]
@@ -193,3 +192,17 @@ This last link will return the following response when the job is complete.
 ```
 
 It includes a link to the catalog entry of the result and a link to the resource manager hosting the processing results.
+
+
+**Get Status**
+
+| Method  | Path | Headers | Status Code
+|---|---|---|---|
+|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID} | Accept: application/json <br> Content-Type: application/json | 200
+
+
+**Get Results**
+
+| Method  | Path | Headers | Status Code
+|---|---|---|---|
+|GET| /{WORKSPACE_NAME}/watchjob/processes/snuggs-0_3_0/jobs/{JOB_ID}/result | Accept: application/json <br> Content-Type: application/json | 200
