@@ -12,7 +12,7 @@ Following is an example of a stage-in setup which uses a tool called Stars: [**S
     doc: "Run Stars for staging input data"
     class: CommandLineTool
     hints:
-    DockerRequirement:
+      DockerRequirement:
         dockerPull: terradue/stars:1.0.0-beta.11
     id: stars
     arguments:
@@ -25,21 +25,24 @@ Following is an example of a stage-in setup which uses a tool called Stars: [**S
     - ./
     - --harvest
     inputs:
-    ADES_STAGEIN_AWS_SERVICEURL:
+      ADES_STAGEIN_AWS_SERVICEURL:
         type: string?
-    ADES_STAGEIN_AWS_ACCESS_KEY_ID:
+      ADES_STAGEIN_AWS_ACCESS_KEY_ID:
         type: string?
-    ADES_STAGEIN_AWS_SECRET_ACCESS_KEY:
+      ADES_STAGEIN_AWS_SECRET_ACCESS_KEY:
         type: string?
     outputs: {}
     requirements:
-    EnvVarRequirement:
+      EnvVarRequirement:
         envDef:
-        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-        AWS__ServiceURL: $(inputs.ADES_STAGEIN_AWS_SERVICEURL)
-        AWS_ACCESS_KEY_ID: $(inputs.ADES_STAGEIN_AWS_ACCESS_KEY_ID)
-        AWS_SECRET_ACCESS_KEY: $(inputs.ADES_STAGEIN_AWS_SECRET_ACCESS_KEY)
-    ResourceRequirement: {}
+          PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          # AWS__Profile: $(inputs.aws_profile)
+          # AWS__ProfilesLocation: $(inputs.aws_profiles_location.path)
+          AWS__ServiceURL: $(inputs.ADES_STAGEIN_AWS_SERVICEURL)
+          AWS_ACCESS_KEY_ID: $(inputs.ADES_STAGEIN_AWS_ACCESS_KEY_ID)
+          AWS_SECRET_ACCESS_KEY: $(inputs.ADES_STAGEIN_AWS_SECRET_ACCESS_KEY)
+      ResourceRequirement: {}
+
 
 
 In this example the copy operation of the *Stars* command is responbible of downloading the data and converting it into a (STAC) item. 
@@ -56,70 +59,74 @@ During preparation, the processed data is diligently checked for any errors, for
 Just like for the stage-in phase, the preparation and storage operations can be setup using a cwl which will be concatenated to the main processing cwl.
 Following is an example of a stage-out setup which uses the tool Stars.
 
-
     cwlVersion: v1.0
     baseCommand: Stars
     doc: "Run Stars for staging results"
     class: CommandLineTool
     hints:
-    DockerRequirement:
+      DockerRequirement:
         dockerPull: terradue/stars:1.0.0-beta.11
     id: stars
     arguments:
-    - copy
-    - -v
-    - -r
-    - '4'
-    - -o
-    - $( inputs.ADES_STAGEOUT_OUTPUT + "/" + inputs.process )
-    - -res
-    - $( inputs.process + ".res" )
-    - valueFrom: |
-        ${
-            if( !Array.isArray(inputs.wf_outputs) )
-            {
-                return inputs.wf_outputs.path + "/catalog.json";
-            }
-            var args=[];
-            for (var i = 0; i < inputs.wf_outputs.length; i++)
-            {
-                args.push(inputs.wf_outputs[i].path + "/catalog.json");
-            }
-            return args;
-        }
+      - copy
+      - -v
+      - -r
+      - '4'
+      - -o
+      - $( inputs.ADES_STAGEOUT_OUTPUT + "/" + inputs.process )
+      - -res
+      - $( inputs.process + ".res" )
+      - valueFrom: |
+          ${
+              if( !Array.isArray(inputs.wf_outputs) )
+              {
+                  return inputs.wf_outputs.path + "/catalog.json";
+              }
+              var args=[];
+              for (var i = 0; i < inputs.wf_outputs.length; i++)
+              {
+                  args.push(inputs.wf_outputs[i].path + "/catalog.json");
+              }
+              return args;
+          }
     inputs:
-    ADES_STAGEOUT_AWS_PROFILE:
+      ADES_STAGEOUT_AWS_PROFILE:
         type: string?
-    ADES_STAGEOUT_AWS_SERVICEURL:
+      ADES_STAGEOUT_AWS_SERVICEURL:
         type: string?
-    ADES_STAGEOUT_AWS_ACCESS_KEY_ID:
+      ADES_STAGEOUT_AWS_ACCESS_KEY_ID:
         type: string?
-    ADES_STAGEOUT_AWS_SECRET_ACCESS_KEY:
+      ADES_STAGEOUT_AWS_SECRET_ACCESS_KEY:
         type: string?
-    aws_profiles_location:
+      aws_profiles_location:
         type: File?
-    ADES_STAGEOUT_OUTPUT:
+      ADES_STAGEOUT_OUTPUT:
         type: string?
-    ADES_STAGEOUT_AWS_REGION:
+      ADES_STAGEOUT_AWS_REGION:
         type: string?
-    process:
+      process:
         type: string?
     outputs:
-    s3_catalog_output:
+      s3_catalog_output:
         outputBinding:
-        outputEval: ${  return inputs.ADES_STAGEOUT_OUTPUT + "/" + inputs.process + "/catalog.json"; }
+          outputEval: ${  return inputs.ADES_STAGEOUT_OUTPUT + "/" + inputs.process + "/catalog.json"; }
         type: string
     requirements:
-    InlineJavascriptRequirement: {}
-    EnvVarRequirement:
+      InlineJavascriptRequirement: {}
+      EnvVarRequirement:
         envDef:
-        PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-        AWS__ServiceURL: $(inputs.ADES_STAGEOUT_AWS_SERVICEURL)
-        AWS__SignatureVersion: "2"
-        AWS_ACCESS_KEY_ID: $(inputs.ADES_STAGEOUT_AWS_ACCESS_KEY_ID)
-        AWS_SECRET_ACCESS_KEY: $(inputs.ADES_STAGEOUT_AWS_SECRET_ACCESS_KEY)
-    ResourceRequirement: {}
-
+          PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+          AWS__ServiceURL: $(inputs.ADES_STAGEOUT_AWS_SERVICEURL)
+          AWS__SignatureVersion: "2"
+          AWS_ACCESS_KEY_ID: $(inputs.ADES_STAGEOUT_AWS_ACCESS_KEY_ID)
+          AWS_SECRET_ACCESS_KEY: $(inputs.ADES_STAGEOUT_AWS_SECRET_ACCESS_KEY)
+          # uncomment if you need the S3 region
+          #AWS__Region: $(inputs.ADES_STAGEOUT_AWS_REGION)
+          #AWS__AuthenticationRegion: $(inputs.ADES_STAGEOUT_AWS_REGION)
+          # uncomment if you need profiles
+          # AWS__Profile: $(inputs.ADES_STAGEOUT_AWS_PROFILE)
+          # AWS__ProfilesLocation: $(inputs.aws_profiles_location.path)
+      ResourceRequirement: {}
 
 In this example the copy operation of the Stars command is responbible of converting the processed data into a STAC item and store it in an S3 oject storage.
 
