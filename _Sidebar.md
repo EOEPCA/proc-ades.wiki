@@ -9,7 +9,7 @@
   * [Install on a Minikube Cluster](Install&#32;on&#32;a&#32;Minikube&#32;Cluster)
   * [Build from source](Build&#32;from&#32;source)
   * [Stage-in and Stage-out Interfaces](Stagein&#32;Stageout&#32;Interfaces)
-  * [Implement a custom stage-in and stage-out](Implement#32;a#32;custom#32;stage-in#32;and#32;stage-out)
+  * [Implement a custom stage-in and stage-out](Custom#32;stagein#32;and#32;stageout)
 * [Get Started](Get&#32;Started)
 * [Deploy an application](Deploy&#32;an&#32;application)
   * [v1.0](Deploy&#32;an&#32;application&#32;on&#32;Ades&#32;v1.0)
