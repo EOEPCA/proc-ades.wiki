@@ -590,4 +590,4 @@ Now that we have introduced the concepts of stage in and stage out, you have ack
 
 > ⏭️ If you are happy using the Ades default stage in and stage out setup please proceed to the [Get Started](Get&#32;Started) section.
 
-> ⏭️ If you want to implement your own stage in and stage out, please proceed to the [Custom Stage in and Stage out](Custom#32;stagein#32;and#32;stageout) section.
+> ⏭️ If you want to implement your own stage in and stage out, please proceed to the [Custom Stage in and Stage out](Implement&#32;a&#32;custom&#32;stage-in&#32;and&#32;stage-out) section.
