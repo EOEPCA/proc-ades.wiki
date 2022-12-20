@@ -284,15 +284,14 @@ To validate and test the generated application package on your local machine, ru
 ## Custom Stage in and Stage out
 
 You are now ready to implement your own stage in and 
-stage out cwl and use them in the cwl wrapper command as follows:
+stage out CWL workflows and use them in the cwl wrapper command as follows:
 
   ```
   cwl-wrapper app-s-expression.dev.0.0.2.cwl --stagein myStageIn.cwl --stageout myStageOut.cwl > wrapped_s-expression.cwl
   ```
 
 
-Here are some considerations for writing the stagein and stageout cwl:
+Here are some considerations for writing the stagein and stageout CWL workflows:
 
-
-Some 
-- 
+- the output of the stage in CWL workflow template should be of the same type as the input of the application package. (ie. Directory or Directory[])
+- the input of the stage out CWL workflow template should be of the same type as the output of the application package. (ie. Directory or Directory[])
