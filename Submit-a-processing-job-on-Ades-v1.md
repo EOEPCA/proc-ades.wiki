@@ -118,7 +118,7 @@ We then submit the job order with a curl command line using the OGC API interfac
 
 ```sh
 curl -v -L -X POST "http://{HOSTNAME:PORT}/{WORKSPACE_NAME}/wps3/processes/snuggs-0_3_0/jobs" \
-    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d "@test/sample_apps/v1/snuggs/job_order.json"
+    -H "accept: application/json" -H  "Prefer: respond-async" -H  "Content-Type: application/json" -d "@test/sample_apps/v1/snuggs/app-execute-payload.json"
 ```
 
 The command line's result should be similar to
