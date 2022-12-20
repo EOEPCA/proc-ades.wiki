@@ -295,3 +295,6 @@ Here are some considerations for writing the stagein and stageout CWL workflows:
 
 - the output of the stage in CWL workflow template should be of the same type as the input of the application package. (ie. Directory or Directory[])
 - the input of the stage out CWL workflow template should be of the same type as the output of the application package. (ie. Directory or Directory[])
+
+
+> ⏭️ You are now ready to proceed to the [Get Started](Get&#32;Started) section.
