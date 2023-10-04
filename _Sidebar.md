@@ -17,3 +17,4 @@
 * [Submit a processing job](Submit&#32;a&#32;processing&#32;job)
   * [v1.0](Submit&#32;a&#32;processing&#32;job&#32;on&#32;Ades&#32;v1)
   * [v2.0](Submit&#32;a&#32;processing&#32;job&#32;on&#32;Ades&#32;v2)
+* [Undeploy an application](Undeploy&#32;an&#32;application)
